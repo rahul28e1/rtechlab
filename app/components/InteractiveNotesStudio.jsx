@@ -1,0 +1,654 @@
+import React, { useMemo, useState } from 'react';
+import { Link } from 'react-router';
+import { TOOLS } from '../../src/data/toolCatalog';
+
+const CATEGORIES_META = [
+  { id: 'all', en: 'All Subjects (8)', hi: 'सभी विषय (8)', icon: '✨' },
+  { id: 'accounting', en: 'Accounting & Office', hi: 'अकाउंटिंग व ऑफिस', icon: '💼' },
+  { id: 'networking', en: 'Networking & Cyber', hi: 'नेटवर्किंग व साइबर', icon: '🌐' },
+  { id: 'coding', en: 'Coding & AI', hi: 'कोडिंग व AI', icon: '💻' },
+];
+
+const SUBJECTS_22 = [
+  {
+    id: 'tally',
+    category: 'accounting',
+    title: 'Tally Prime 2027',
+    titleHi: 'Tally Prime 2027 (GST व TDS)',
+    badge: 'Tally Certified Trainer (TCT)',
+    folder: 'tally22',
+    tag2: 'p11',
+    label2: 'Page 11 · GST Invoice & E-Way Bill',
+    prefix: 'Tally-Prime',
+    cover: '/images/covers/tally-22-cover.jpg',
+    accent: 'amber',
+    bullets: [
+      'Full 22-Page Index, 28 Groups & 24 Vouchers',
+      'GST Invoice, Cheque BRS & TDS 26Q Matrix',
+      '5-Page Free Preview · Minimalist & Handwritten',
+    ],
+    bulletsHi: [
+      'पूरा 22-पेज इंडेक्स, 28 ग्रुप्स व 24 वाउचर्स',
+      'GST इनवॉइस, चेक BRS व TDS 26Q मैट्रिक्स',
+      '5-पेज फ्री प्रिव्यू · दोनों स्टाइल्स में',
+    ],
+    tools: ['office-toolkit', 'vlookup-converter', 'date-calculator', 'csv-json'],
+    quizTo: '/quiz/tally',
+    quizLabel: 'Tally & Accounting Quiz',
+    quizLabelHi: 'Tally व अकाउंटिंग क्विज़',
+  },
+  {
+    id: 'office-365',
+    category: 'accounting',
+    title: 'Microsoft Office 365',
+    titleHi: 'Microsoft Office 365 एंटरप्राइज',
+    badge: 'Word · Excel · PPT · Copilot',
+    folder: 'o365_22',
+    tag2: 'p10',
+    label2: 'Page 10 · Dynamic Arrays (FILTER/SORT)',
+    prefix: 'Office-365',
+    cover: '/images/covers/office-22-cover.jpg',
+    accent: 'sky',
+    bullets: [
+      '150+ Numbered Shortcuts across Word, Excel & PPT',
+      'XLOOKUP, Dynamic Arrays, Power Query & MIS',
+      'Copilot AI Prompts + Top 10 Interview Q&A',
+    ],
+    bulletsHi: [
+      'Word, Excel व PPT के 150+ नंबर वाले शॉर्टकट्स',
+      'XLOOKUP, Dynamic Arrays, Power Query व MIS',
+      'Copilot AI प्रॉम्प्ट्स + टॉप 10 इंटरव्यू Q&A',
+    ],
+    tools: ['office-toolkit', 'vlookup-converter', 'date-calculator', 'csv-json'],
+    quizTo: '/quiz/office-365',
+    quizLabel: 'Office 365 & Excel Quiz',
+    quizLabelHi: 'Office 365 व Excel क्विज़',
+  },
+  {
+    id: 'ccna',
+    category: 'networking',
+    title: 'Cisco CCNA 200-301',
+    titleHi: 'Cisco CCNA 200-301 व नेटवर्किंग',
+    badge: 'OSI · Subnetting · OSPF · BGP',
+    folder: 'ccna_22',
+    tag2: 'p6',
+    label2: 'Page 6 · CIDR Subnetting Table',
+    prefix: 'Cisco-CCNA-200-301',
+    cover: '/images/covers/ccna-22-cover.jpg',
+    accent: 'cyan',
+    bullets: [
+      'OSI & TCP/IP Layers + IPv4/IPv6 Header Guide',
+      'CIDR / VLSM Subnetting Table & Wildcard Masks',
+      'VLANs, STP, OSPF, ACLs, NAT & Top 10 Q&A',
+    ],
+    bulletsHi: [
+      'OSI व TCP/IP लेयर्स + IPv4/IPv6 गाइड',
+      'CIDR / VLSM सबनेटिंग टेबल व वाइल्डकार्ड मास्क',
+      'VLANs, STP, OSPF, ACLs, NAT व टॉप 10 Q&A',
+    ],
+    tools: ['subnet-calculator', 'dns-lookup', 'port-reference', 'cidr-netmask', 'protocol-explorer'],
+    quizTo: '/quiz/ccna',
+    quizLabel: 'CCNA Networking Quiz',
+    quizLabelHi: 'CCNA नेटवर्किंग क्विज़',
+  },
+  {
+    id: 'linux',
+    category: 'networking',
+    title: 'Linux & Shell Mastery',
+    titleHi: 'Linux व Shell मास्टरी',
+    badge: '14 Modules · Bash · systemd',
+    folder: 'linux_22',
+    tag2: 'p10',
+    label2: 'Page 10 · awk, sed, cut & Pipes',
+    prefix: 'Linux-Shell-Mastery',
+    cover: '/images/covers/linux-22-cover.jpg',
+    accent: 'emerald',
+    bullets: [
+      'FHS Directory Tree, chmod/chown & ACLs',
+      'grep, awk, sed Pipelines, Bash & Cron Jobs',
+      'systemd, UFW/Firewalld, SSH Keys & Docker',
+    ],
+    bulletsHi: [
+      'FHS डायरेक्टरी ट्री, chmod/chown व ACLs',
+      'grep, awk, sed पाइपलाइन्स, Bash व Cron',
+      'systemd, UFW/Firewalld, SSH Keys व Docker',
+    ],
+    tools: ['linux-terminal', 'chmod-calculator', 'cron-builder', 'linux-cheatsheet', 'systemd-unit'],
+    quizTo: '/quiz/linux',
+    quizLabel: 'Linux & Shell Quiz',
+    quizLabelHi: 'Linux व Shell क्विज़',
+  },
+  {
+    id: 'hacking',
+    category: 'networking',
+    title: 'Ethical Hacking & Security',
+    titleHi: 'Ethical Hacking व साइबर सुरक्षा',
+    badge: 'CEH · Nmap · OWASP · MITRE',
+    folder: 'hacking_22',
+    tag2: 'p10',
+    label2: 'Page 10 · SQL Injection & Defense',
+    prefix: 'Ethical-Hacking-Security',
+    cover: '/images/covers/eh-22-cover.jpg',
+    accent: 'rose',
+    bullets: [
+      '5 Phases, CIA Triad, AAA & Cyber Kill Chain',
+      'Nmap Flags, Enumeration, Wireshark & MITM',
+      'OWASP Top 10, SQLi/XSS & IT Act 2000 India',
+    ],
+    bulletsHi: [
+      '5 फेज़, CIA ट्रायड, AAA व Cyber Kill Chain',
+      'Nmap फ्लैग्स, एन्यूमरेशन, Wireshark व MITM',
+      'OWASP Top 10, SQLi/XSS व IT Act 2000 India',
+    ],
+    tools: ['nmap-builder', 'port-analyzer', 'domain-inspector', 'jwt-decoder', 'hash-generator'],
+    quizTo: '/quiz/cybersecurity',
+    quizLabel: 'Cyber Security Quiz',
+    quizLabelHi: 'साइबर सुरक्षा क्विज़',
+  },
+  {
+    id: 'python',
+    category: 'coding',
+    title: 'Python & Automation',
+    titleHi: 'Python प्रोग्रामिंग व ऑटोमेशन',
+    badge: 'Core · OOP · Pandas · FastAPI',
+    folder: 'python_22',
+    tag2: 'p10',
+    label2: 'Page 10 · Standard Library Power',
+    prefix: 'Python-Programming-Automation',
+    cover: '/images/covers/python-22-cover.jpg',
+    accent: 'yellow',
+    bullets: [
+      'Data Structures, Comprehensions, OOP & Decorators',
+      'File I/O, JSON, CSV, Excel & Web Scraping',
+      'FastAPI, Async, Pandas & Top 10 Interview Q&A',
+    ],
+    bulletsHi: [
+      'डेटा स्ट्रक्चर्स, OOP, फाइल I/O व डेकोरेटर्स',
+      'JSON, CSV, Excel ऑटोमेशन व वेब स्क्रैपिंग',
+      'FastAPI, Async, Pandas व टॉप 10 इंटरव्यू Q&A',
+    ],
+    tools: ['regex-tester', 'json-formatter', 'csv-json', 'cron-builder', 'typing-test'],
+    quizTo: '/quiz/python',
+    quizLabel: 'Python Coding Quiz',
+    quizLabelHi: 'Python कोडिंग क्विज़',
+  },
+  {
+    id: 'git',
+    category: 'coding',
+    title: 'Git & GitHub Mastery',
+    titleHi: 'Git व GitHub मास्टरी',
+    badge: 'Branching · PRs · CI/CD',
+    folder: 'git_22',
+    tag2: 'p10',
+    label2: 'Page 10 · Resolving Merge Conflicts',
+    prefix: 'Git-GitHub-Mastery',
+    cover: '/images/covers/git-22-cover.jpg',
+    accent: 'orange',
+    bullets: [
+      '3-Tree Architecture, SSH Keys & Daily Git Flow',
+      'Branching, Merge vs Rebase & Conflict Resolution',
+      'Reset/Revert/Reflog, Open-Source PRs & Actions',
+    ],
+    bulletsHi: [
+      '3-Tree आर्किटेक्चर, SSH कीज़ व डेली Git फ्लो',
+      'ब्रांचिंग, Merge बनाम Rebase व कॉन्फ्लिक्ट्स',
+      'Reset/Revert/Reflog, Open-Source PRs व CI/CD',
+    ],
+    tools: ['linux-terminal', 'regex-tester', 'json-formatter', 'cron-builder', 'typing-test'],
+    quizTo: '/quiz/git',
+    quizLabel: 'Git & DevOps Quiz',
+    quizLabelHi: 'Git व DevOps क्विज़',
+  },
+  {
+    id: 'ai',
+    category: 'coding',
+    title: 'AI Prompt Engineering',
+    titleHi: 'AI प्रॉम्प्ट इंजीनियरिंग व GenAI',
+    badge: 'Frameworks · RAG · Agents · MCP',
+    folder: 'ai_22',
+    tag2: 'p10',
+    label2: 'Page 10 · Excel & SQL AI Prompts',
+    prefix: 'AI-Prompt-Engineering',
+    cover: '/images/covers/ai-22-cover.jpg',
+    accent: 'violet',
+    bullets: [
+      'RTF, CO-STAR, Few-Shot & Chain-of-Thought Frameworks',
+      'Copy-Paste Prompts for Coding, Excel & Study',
+      'RAG, Vector DBs, AI Agents, MCP & OWASP LLM',
+    ],
+    bulletsHi: [
+      'RTF, CO-STAR, Few-Shot व CoT प्रॉम्प्ट फ्रेमवर्क',
+      'कोडिंग, Excel व पढ़ाई के कॉपी-पेस्ट प्रॉम्प्ट्स',
+      'RAG, Vector DBs, AI Agents, MCP व OWASP LLM',
+    ],
+    tools: ['ai-token-calculator', 'rag-chunk-planner', 'context-window', 'json-formatter', 'regex-tester'],
+    quizTo: '/quiz/ai',
+    quizLabel: 'AI & Prompting Quiz',
+    quizLabelHi: 'AI व प्रॉम्प्टिंग क्विज़',
+  },
+];
+
+export function InteractiveNotesStudio({
+  isHindi = false,
+  onBuy22,
+  onOpenCover,
+  onWatchReel,
+  defaultLang = 'en',
+}) {
+  const [activeCategory, setActiveCategory] = useState('all');
+  const [selectedId, setSelectedId] = useState('tally');
+  const [styleChoice, setStyleChoice] = useState('minimalist');
+  const [langChoice, setLangChoice] = useState(defaultLang);
+  const [previewTab, setPreviewTab] = useState('p2'); // 'cover' | 'p2' | 'sample'
+
+  const filteredSubjects = useMemo(() => {
+    if (activeCategory === 'all') return SUBJECTS_22;
+    return SUBJECTS_22.filter((s) => s.category === activeCategory);
+  }, [activeCategory]);
+
+  const activeSub = useMemo(() => {
+    return filteredSubjects.find((s) => s.id === selectedId) || filteredSubjects[0] || SUBJECTS_22[0];
+  }, [filteredSubjects, selectedId]);
+
+  const handleSelectCategory = (catId) => {
+    setActiveCategory(catId);
+    const list = catId === 'all' ? SUBJECTS_22 : SUBJECTS_22.filter((s) => s.category === catId);
+    if (list.length > 0 && !list.some((s) => s.id === selectedId)) {
+      setSelectedId(list[0].id);
+      setPreviewTab('p2');
+    }
+  };
+
+  const handleSelectSubject = (subId) => {
+    setSelectedId(subId);
+    setPreviewTab('p2');
+  };
+
+  const langSub = langChoice === 'hi' ? '/hi' : langChoice === 'gu' ? '/gu' : '';
+  const stylePrefix = styleChoice === 'minimalist' ? 'min' : 'hw';
+  const styleLabel = styleChoice === 'minimalist' ? 'Minimalist' : 'Handwritten';
+  const langLabel = langChoice === 'hi' ? 'Hindi' : langChoice === 'gu' ? 'Gujarati' : 'English';
+
+  const previewImgSrc =
+    previewTab === 'cover'
+      ? activeSub.cover
+      : previewTab === 'p2'
+      ? `/previews/${activeSub.folder}${langSub}/${stylePrefix}-p2.png`
+      : `/previews/${activeSub.folder}${langSub}/${stylePrefix}-${activeSub.tag2}.png`;
+
+  const freePdfHref = `/downloads/${activeSub.prefix}-5Page-Free-Preview-${styleLabel}-${langLabel}.pdf`;
+
+  const relatedTools = useMemo(() => {
+    return activeSub.tools
+      .map((slug) => TOOLS.find((t) => t.slug === slug))
+      .filter(Boolean);
+  }, [activeSub]);
+
+  return (
+    <div id="store-22" className="mb-14 scroll-mt-20 max-w-7xl mx-auto">
+      {/* Studio Brand Header + Category Filter Pills */}
+      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-5 px-1">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/35 text-xs font-mono text-amber-300 font-bold">
+            ⚡ RTechLab® Desk Studio · ₹22 (₹1/Page)
+          </span>
+          <button
+            type="button"
+            onClick={onWatchReel}
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/35 text-xs font-mono text-cyan-300 font-semibold transition-all cursor-pointer active:scale-95"
+          >
+            <span>▶ {isHindi ? '55s रील देखें' : 'Watch 55s Reel'}</span>
+          </button>
+        </div>
+
+        {/* Category Filter Tabs */}
+        <div className="flex flex-wrap items-center gap-2">
+          {CATEGORIES_META.map((cat) => {
+            const active = activeCategory === cat.id;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => handleSelectCategory(cat.id)}
+                className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+                  active
+                    ? 'bg-white text-black shadow-lg'
+                    : 'bg-white/[0.04] text-zinc-300 border border-white/10 hover:bg-white/[0.08] hover:text-white'
+                }`}
+              >
+                <span>{cat.icon}</span>
+                <span>{isHindi ? cat.hi : cat.en}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Subject Selector Strip */}
+      <div className="flex items-center gap-2.5 overflow-x-auto pb-3 mb-5 scrollbar-none">
+        {filteredSubjects.map((sub) => {
+          const isSelected = activeSub.id === sub.id;
+          return (
+            <button
+              key={sub.id}
+              type="button"
+              onClick={() => handleSelectSubject(sub.id)}
+              className={`shrink-0 flex items-center gap-3 px-3.5 py-2.5 rounded-2xl border transition-all cursor-pointer text-left ${
+                isSelected
+                  ? 'bg-gradient-to-r from-amber-500/15 to-cyan-500/15 border-amber-400/60 shadow-lg shadow-amber-500/10'
+                  : 'bg-white/[0.03] border-white/10 hover:border-white/25 hover:bg-white/[0.06]'
+              }`}
+            >
+              <img
+                src={sub.cover}
+                alt={sub.title}
+                className="w-9 h-12 rounded-lg object-cover border border-white/15 shrink-0"
+              />
+              <div>
+                <div className={`text-xs sm:text-sm font-bold leading-tight ${isSelected ? 'text-white' : 'text-zinc-200'}`}>
+                  {isHindi ? sub.titleHi : sub.title}
+                </div>
+                <div className="text-[10px] font-mono text-amber-300 mt-0.5">
+                  ₹22 · 22 Pages · EN/HI/GU
+                </div>
+              </div>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* SPLIT WORKSPACE: LEFT = Notes Details & Checkout | RIGHT = Live 5-Page Preview */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        {/* LEFT PANEL: Selected Note Details, Style/Language & Checkout */}
+        <div className="lg:col-span-5 rounded-3xl bg-[#111216] border border-white/[0.12] p-6 sm:p-7 flex flex-col justify-between shadow-2xl">
+          <div>
+            {/* RTechLab Official Header */}
+            <div className="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-white/10">
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="text-[11px] font-mono uppercase tracking-wider text-emerald-300 font-bold">
+                  RTechLab® Verified Edition
+                </span>
+              </div>
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/[0.06] text-zinc-300 border border-white/10">
+                {activeSub.badge}
+              </span>
+            </div>
+
+            {/* Cover Thumb + Title */}
+            <div className="flex items-start gap-4 mb-5">
+              <button
+                type="button"
+                onClick={() =>
+                  onOpenCover({
+                    title: `${activeSub.title} — 22-Page Desk Reference`,
+                    image: activeSub.cover,
+                    subtitle: '22 Pages · Minimalist & Handwritten Editions',
+                  })
+                }
+                className="shrink-0 group relative cursor-pointer"
+                title="Zoom Cover"
+              >
+                <img
+                  src={activeSub.cover}
+                  alt={activeSub.title}
+                  className="w-20 h-28 rounded-xl object-cover border border-white/20 shadow-lg group-hover:scale-[1.03] transition-transform"
+                />
+                <span className="absolute bottom-1 right-1 text-[9px] font-mono px-1.5 py-0.5 rounded bg-black/80 text-amber-300 border border-white/15">
+                  🔍
+                </span>
+              </button>
+              <div>
+                <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight leading-snug">
+                  {isHindi ? activeSub.titleHi : activeSub.title}
+                </h3>
+                <p className="text-xs text-zinc-400 mt-1">
+                  {isHindi
+                    ? '22-पेज प्रिंटेबल डेस्क रेफरेंस · राहुल पटेल (10+ Yrs Exp)'
+                    : '22-Page Printable Desk Reference · By Rahul Patel (10+ Yrs Exp)'}
+                </p>
+                <div className="flex items-baseline gap-2 mt-2.5">
+                  <span className="text-3xl font-black text-white">₹22</span>
+                  <span className="text-xs font-mono text-zinc-500 line-through">₹99</span>
+                  <span className="text-[10px] font-mono text-emerald-400 font-bold bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
+                    ₹1 / PAGE
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Key Highlights */}
+            <ul className="space-y-2 mb-5 text-xs sm:text-sm text-zinc-300 bg-white/[0.02] border border-white/[0.06] rounded-2xl p-4">
+              {(isHindi ? activeSub.bulletsHi : activeSub.bullets).map((b, idx) => (
+                <li key={idx} className="flex items-start gap-2">
+                  <span className="text-amber-400 font-bold mt-0.5">✓</span>
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
+
+            {/* Style Selector */}
+            <div className="mb-4">
+              <div className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider mb-1.5">
+                {isHindi ? '1. स्टाइल चुनें (राइट में लाइव प्रिव्यू देखें)' : '1. Choose Style (Live Preview on Right)'}
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => setStyleChoice('minimalist')}
+                  className={`py-2 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                    styleChoice === 'minimalist'
+                      ? 'bg-cyan-500/20 border-cyan-400 text-cyan-200'
+                      : 'bg-white/[0.03] border-white/10 text-zinc-400 hover:text-white'
+                  }`}
+                >
+                  📐 Minimalist Print
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setStyleChoice('handwritten')}
+                  className={`py-2 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                    styleChoice === 'handwritten'
+                      ? 'bg-amber-500/20 border-amber-400 text-amber-200'
+                      : 'bg-white/[0.03] border-white/10 text-zinc-400 hover:text-white'
+                  }`}
+                >
+                  ✍️ Handwritten Ink
+                </button>
+              </div>
+            </div>
+
+            {/* Language Selector */}
+            <div className="mb-5">
+              <div className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider mb-1.5">
+                {isHindi ? '2. भाषा चुनें (English / हिंदी / ગુજરાતી)' : '2. Choose Language (EN / HI / GU)'}
+              </div>
+              <div className="grid grid-cols-3 gap-2">
+                {[
+                  { id: 'en', label: '🇬🇧 English' },
+                  { id: 'hi', label: '🇮🇳 हिंदी' },
+                  { id: 'gu', label: '🇮🇳 ગુજરાતી' },
+                ].map((l) => (
+                  <button
+                    key={l.id}
+                    type="button"
+                    onClick={() => setLangChoice(l.id)}
+                    className={`py-2 px-2 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                      langChoice === l.id
+                        ? 'bg-emerald-500/20 border-emerald-400 text-emerald-200'
+                        : 'bg-white/[0.03] border-white/10 text-zinc-400 hover:text-white'
+                    }`}
+                  >
+                    {l.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Primary Actions: Buy Full 22P + Download Free 5P */}
+          <div className="space-y-2.5 pt-3 border-t border-white/10">
+            <button
+              type="button"
+              onClick={() => onBuy22(activeSub, styleChoice, langChoice)}
+              className="btn-shine-2s w-full py-3.5 px-5 rounded-full bg-white hover:bg-zinc-200 text-black text-sm font-extrabold transition-all shadow-xl active:scale-[0.99] cursor-pointer flex items-center justify-center gap-2"
+            >
+              <span>
+                ⚡ {isHindi ? `पूरे 22 पेजेस अनलॉक करें — ₹22 (${styleLabel} · ${langLabel})` : `Unlock Full 22 Pages — ₹22 (${styleLabel} · ${langLabel})`}
+              </span>
+              <span>→</span>
+            </button>
+            <a
+              href={freePdfHref}
+              download
+              className="w-full py-2.5 px-4 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-zinc-200 text-xs font-semibold transition-all flex items-center justify-center gap-2"
+            >
+              <span>⬇ {isHindi ? `5-पेज फ्री सैंपल PDF डाउनलोड करें (${styleLabel} · ${langLabel})` : `Download 5-Page Free Sample PDF (${styleLabel} · ${langLabel})`}</span>
+            </a>
+          </div>
+        </div>
+
+        {/* RIGHT PANEL: Always-Open Live 5-Page Preview Studio */}
+        <div className="lg:col-span-7 rounded-3xl bg-[#0b0d12] border border-white/[0.12] p-5 sm:p-6 flex flex-col justify-between shadow-2xl">
+          {/* Top Preview Controls */}
+          <div className="flex flex-wrap items-center justify-between gap-2.5 mb-4 pb-3 border-b border-white/10">
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-bold text-white">
+                👁️ {isHindi ? 'लाइव प्रिव्यू:' : 'Live Preview:'}
+              </span>
+              <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">
+                {styleLabel} · {langLabel}
+              </span>
+            </div>
+
+            {/* Page Switcher Pills */}
+            <div className="flex flex-wrap items-center gap-1.5">
+              {[
+                { id: 'cover', label: isHindi ? '1. कवर पेज' : '1. Cover (P1)' },
+                { id: 'p2', label: isHindi ? '2. इंडेक्स (P2)' : '2. Core Index (P2)' },
+                { id: 'sample', label: isHindi ? '3. सैंपल पेज' : `3. ${activeSub.label2.split('·')[0].trim()}` },
+              ].map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => setPreviewTab(t.id)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                    previewTab === t.id
+                      ? 'bg-amber-400 text-black font-bold'
+                      : 'bg-white/[0.05] text-zinc-300 hover:bg-white/[0.1]'
+                  }`}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Preview Canvas */}
+          <div className="relative flex-1 flex items-center justify-center rounded-2xl bg-black/50 border border-white/[0.08] p-3 sm:p-4 min-h-[360px] sm:min-h-[460px]">
+            <img
+              key={previewImgSrc}
+              src={previewImgSrc}
+              alt={`${activeSub.title} ${styleLabel} ${langLabel} ${previewTab}`}
+              className="w-full h-auto max-h-[480px] object-contain mx-auto rounded-xl shadow-2xl"
+            />
+          </div>
+
+          {/* Preview Footer Caption */}
+          <div className="flex flex-wrap items-center justify-between gap-2 mt-3.5 pt-3 border-t border-white/10 text-[11px] font-mono text-zinc-400">
+            <span>
+              {previewTab === 'cover'
+                ? `${activeSub.title} — Official 22-Page Cover`
+                : previewTab === 'p2'
+                ? `${activeSub.title} — Page 2 Core Syllabus (${styleLabel} · ${langLabel})`
+                : `${activeSub.title} — ${activeSub.label2} (${styleLabel} · ${langLabel})`}
+            </span>
+            <span className="text-emerald-400 font-semibold">
+              {isHindi ? 'प्रिंट-रेडी A4 · कोई वॉटरमार्क नहीं' : 'Print-Ready A4 · Zero Ads in 22P'}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* BOTTOM STRIP: Topic-Related Free RTechLab Tools & Quiz */}
+      <div className="mt-6 rounded-3xl bg-white/[0.025] border border-white/[0.1] p-5 sm:p-6">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+          <div>
+            <span className="text-[11px] font-mono uppercase tracking-wider text-cyan-300 font-bold">
+              🛠️ {isHindi ? 'टॉपिक से जुड़े फ्री प्रैक्टिस टूल्स' : 'Free Topic-Related Practice Tools'}
+            </span>
+            <h4 className="text-base sm:text-lg font-bold text-white mt-0.5">
+              {isHindi
+                ? `${activeSub.titleHi} के लिए फ्री टूल्स और क्विज़`
+                : `Free Interactive Tools & Quiz for ${activeSub.title}`}
+            </h4>
+          </div>
+          <Link
+            to={isHindi ? '/hi/tools' : '/tools'}
+            className="text-xs font-mono text-amber-300 hover:text-amber-200 underline underline-offset-4"
+          >
+            {isHindi ? 'सभी 40+ फ्री टूल्स देखें →' : 'Explore All 40+ Free Tools →'}
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3">
+          {relatedTools.map((tool) => (
+            <Link
+              key={tool.slug}
+              to={isHindi ? `/hi/tools/${tool.slug}` : `/tools/${tool.slug}`}
+              className="group p-4 rounded-2xl bg-[#111216] hover:bg-white/[0.06] border border-white/10 hover:border-cyan-400/40 transition-all flex flex-col justify-between"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-1.5">
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-400/20">
+                    FREE TOOL
+                  </span>
+                  <span className="text-xs text-zinc-500 group-hover:text-cyan-300 transition-colors">→</span>
+                </div>
+                <div className="text-sm font-bold text-white group-hover:text-cyan-200 transition-colors">
+                  {tool.name}
+                </div>
+                <p className="text-[11px] text-zinc-400 mt-1 line-clamp-2 leading-relaxed">
+                  {tool.blurb}
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-1 mt-2.5">
+                {(tool.tags || []).slice(0, 2).map((tg) => (
+                  <span key={tg} className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-white/[0.05] text-zinc-400">
+                    {tg}
+                  </span>
+                ))}
+              </div>
+            </Link>
+          ))}
+
+          {/* Matching Free Quiz Card */}
+          <Link
+            to={isHindi ? `/hi${activeSub.quizTo}` : activeSub.quizTo}
+            className="group p-4 rounded-2xl bg-gradient-to-br from-emerald-500/15 to-cyan-500/10 hover:from-emerald-500/25 hover:to-cyan-500/20 border border-emerald-400/35 transition-all flex flex-col justify-between"
+          >
+            <div>
+              <div className="flex items-center justify-between gap-2 mb-1.5">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-bold">
+                  PRACTICE QUIZ
+                </span>
+                <span className="text-xs text-emerald-300">→</span>
+              </div>
+              <div className="text-sm font-bold text-white">
+                {isHindi ? activeSub.quizLabelHi : activeSub.quizLabel}
+              </div>
+              <p className="text-[11px] text-zinc-300 mt-1 leading-relaxed">
+                {isHindi
+                  ? 'इंटरव्यू से पहले अपनी तैयारी टेस्ट करें और तुरंत स्कोर देखें।'
+                  : 'Test your interview readiness with instant scoring & explanations.'}
+              </p>
+            </div>
+            <div className="text-[11px] font-mono text-emerald-300 font-bold mt-2.5">
+              {isHindi ? 'फ्री क्विज़ शुरू करें →' : 'Start Free Quiz →'}
+            </div>
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
