@@ -666,20 +666,7 @@ def _pages_en() -> list:
     ]
 
 
-def _translate_pages(pages_en: list, lang: str) -> list:
-    if lang == "en":
-        return pages_en
-    # Localize kickers, badges, and key headers cleanly while keeping CLI syntax exact in English
-    kicker_word = "पेज" if lang == "hi" else "પેજ"
-    out = []
-    for p in pages_en:
-        np = dict(p)
-        if p.get("type") == "cover":
-            out.append(np)
-            continue
-        np["kicker"] = p["kicker"].replace("Page ", f"{kicker_word} ")
-        out.append(np)
-    return out
+from tech_hi_gu_translator import localize_tech_pages as _translate_pages
 
 
 PAGES_BY_LANG = {

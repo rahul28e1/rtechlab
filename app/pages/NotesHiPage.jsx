@@ -169,7 +169,7 @@ const SUBJECTS_HI = [
     bundleZip: '/downloads/Tally-Prime-Career-Accelerator-Bundle.zip',
     bundleZipSize: '58.4 MB',
     bundleItems: [
-      { name: '🎁 फ्री बोनस: टैली प्राइम 2027 क्विक डेस्क चीट शीट (EN/HI/GU)', pages: '8 पेजेस × 3 भाषाएँ', file: 'Tally-Prime-Quick-Desk-Reference-Cheat-Sheet-Edition-1.pdf', badge: '₹22 FREE BONUS' },
+      { name: '🎁 फ्री बोनस: टैली प्राइम 2027 22-पेज कम्प्लीट एडिशन (EN/HI/GU)', pages: '22 पेजेस × 3 भाषाएँ', file: 'Tally-Prime-22Page-Minimalist-Hindi.pdf', badge: '₹22 FREE BONUS' },
       { name: 'टैली प्राइम विद जीएसटी कोर मास्टर गाइड (हिंदी)', pages: '51 पेजेस', file: 'Tally-Prime-Hindi-Edition-1.pdf', badge: 'मुख्य हिंदी गाइड' },
       { name: 'टैली प्राइम विद जीएसटी कोर मास्टर गाइड (English)', pages: '51 पेजेस', file: 'Tally-Prime-English-Edition-1.pdf', badge: 'English Edition' },
       { name: 'टैली प्राइम विद जीएसटी कोर मास्टर गाइड (ગુજરાતી)', pages: '51 पेजेस', file: 'Tally-Prime-Gujarati-Edition-1.pdf', badge: 'ગુજરાતી આવૃત્તિ' },

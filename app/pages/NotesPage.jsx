@@ -179,14 +179,14 @@ const SUBJECTS = [
     fullPdfHi: '/downloads/Tally-Prime-Hindi-Edition-1.pdf',
     fullPdfGu: '/downloads/Tally-Prime-Gujarati-Edition-1.pdf',
     hasCheatSheet: true,
-    cheatSheetPages: '8 Pages Desk Reference',
-    cheatSheetPdfEn: '/downloads/Tally-Prime-Quick-Desk-Reference-Cheat-Sheet-English.pdf',
-    cheatSheetPdfHi: '/downloads/Tally-Prime-Quick-Desk-Reference-Cheat-Sheet-Edition-1.pdf',
-    cheatSheetPdfGu: '/downloads/Tally-Prime-Quick-Desk-Reference-Cheat-Sheet-Gujarati.pdf',
+    cheatSheetPages: '22 Pages Complete Edition',
+    cheatSheetPdfEn: '/downloads/Tally-Prime-22Page-Minimalist-English.pdf',
+    cheatSheetPdfHi: '/downloads/Tally-Prime-22Page-Minimalist-Hindi.pdf',
+    cheatSheetPdfGu: '/downloads/Tally-Prime-22Page-Minimalist-Gujarati.pdf',
     bundleZip: '/downloads/Tally-Prime-Career-Accelerator-Bundle.zip',
     bundleZipSize: '11.4 MB',
     bundleItems: [
-      { name: 'Tally Prime 2027 8-Page Desk Reference & Cheat Sheet (All Languages)', pages: '8 Pages', file: 'Tally-Prime-Quick-Desk-Reference-Cheat-Sheet-Edition-1.pdf', badge: '⚡ Desk Sheet' },
+      { name: 'Tally Prime 2027 22-Page Complete Edition (Minimalist + Handwritten)', pages: '22 Pages', file: 'Tally-Prime-22Page-Minimalist-English.pdf', badge: '⚡ 22P Edition' },
       { name: 'Tally Prime with GST Core Master Guide (English)', pages: '51 Pages', file: 'Tally-Prime-English-Edition-1.pdf', badge: 'Master Guide' },
       { name: 'Tally Prime with GST Core Master Guide (Hindi)', pages: '51 Pages', file: 'Tally-Prime-Hindi-Edition-1.pdf', badge: 'Hindi Edition' },
       { name: 'Tally Prime with GST Core Master Guide (Gujarati)', pages: '51 Pages', file: 'Tally-Prime-Gujarati-Edition-1.pdf', badge: 'Gujarati Edition' },
@@ -937,15 +937,17 @@ export default function NotesPage() {
 
         if ((planParam === 'cheatsheet' || planParam === '22') && cfg22 && (styleParam === 'minimalist' || styleParam === 'handwritten')) {
           const styleName = styleParam === 'minimalist' ? 'Minimalist' : 'Handwritten';
-          const chosenPdf = `/downloads/${cfg22.prefix}-22Page-${styleName}-${langName}.pdf`;
           setSelectedNoteStyle(styleParam);
           setSelectedNoteLang(validLang);
+          setSelectedLanguage(validLang);
           handleDirectCheckout(
             {
               ...(found || { id: targetId, coverImage: cfg22.cover, hasCheatSheet: true }),
               title: `${cfg22.title} (22 Pages · ${styleParam === 'minimalist' ? '2-Color Minimalist' : 'Handwritten Notebook'} · ${langName})`,
               cheatSheetPages: '22 Pages Complete Edition',
-              cheatSheetPdfEn: chosenPdf,
+              cheatSheetPdfEn: `/downloads/${cfg22.prefix}-22Page-${styleName}-English.pdf`,
+              cheatSheetPdfHi: `/downloads/${cfg22.prefix}-22Page-${styleName}-Hindi.pdf`,
+              cheatSheetPdfGu: `/downloads/${cfg22.prefix}-22Page-${styleName}-Gujarati.pdf`,
             },
             'cheatsheet'
           );
@@ -3291,13 +3293,13 @@ export default function NotesPage() {
                       <span className="text-2xl sm:text-3xl">📥</span>
                       <span className="uppercase">{checkoutItem.plan === 'cheatsheet' ? 'DOWNLOAD CHEAT SHEET' : 'DOWNLOAD NOTES NOW'}</span>
                       <span className="text-[11px] font-mono bg-black text-emerald-400 px-2.5 py-0.5 rounded-full font-bold">
-                        {checkoutItem.plan === 'cheatsheet' ? '8-PAGE PDF' : (checkoutItem.plan === 'bundle' ? 'ZIP BUNDLE' : 'MASTER PDF')}
+                        {checkoutItem.plan === 'cheatsheet' ? '22-PAGE PDF' : (checkoutItem.plan === 'bundle' ? 'ZIP BUNDLE' : 'MASTER PDF')}
                       </span>
                     </a>
 
                     <p className="text-[11px] text-emerald-200/90 font-mono">
                       {checkoutItem.plan === 'cheatsheet'
-                        ? `⚡ ${selectedSubject.title} Quick Desk Reference (${selectedLanguage === 'gu' ? 'ગુજરાતી' : (selectedLanguage === 'hi' ? 'Hindi' : 'English')} Edition · 8 Pages Desk Companion)`
+                        ? `⚡ ${selectedSubject.title} (${selectedLanguage === 'gu' ? 'ગુજરાતી' : (selectedLanguage === 'hi' ? 'Hindi' : 'English')} Edition · 22 Pages Complete Edition)`
                         : checkoutItem.plan === 'bundle'
                         ? `📦 Complete Master Bundle (.ZIP · ${selectedSubject.bundleZipSize}) — All Theory Guides + Interview Vaults + Labs`
                         : `⚡ Core Master Guide (${selectedLanguage === 'gu' ? 'ગુજરાતી' : (selectedLanguage === 'hi' ? 'Hindi' : 'English')} Edition · ${selectedSubject.pages})`}
@@ -3320,7 +3322,7 @@ export default function NotesPage() {
                         >
                           <span className="flex items-center gap-1.5 truncate">
                             <span>🦁</span>
-                            <span className="truncate">ગુજરાતી આવૃત્તિ ({checkoutItem.plan === 'cheatsheet' ? '8 Pages Desk Sheet' : selectedSubject.pages})</span>
+                            <span className="truncate">ગુજરાતી આવૃત્તિ ({checkoutItem.plan === 'cheatsheet' ? '22 Pages Edition' : selectedSubject.pages})</span>
                           </span>
                           <span className="text-amber-400 font-mono text-[10px] shrink-0 font-bold">Direct Download ↓</span>
                         </a>
@@ -3334,7 +3336,7 @@ export default function NotesPage() {
                         >
                           <span className="flex items-center gap-1.5 truncate">
                             <span>🇮🇳</span>
-                            <span className="truncate">Hindi Edition ({checkoutItem.plan === 'cheatsheet' ? '8 Pages Desk Sheet' : selectedSubject.pages})</span>
+                            <span className="truncate">Hindi Edition ({checkoutItem.plan === 'cheatsheet' ? '22 Pages Edition' : selectedSubject.pages})</span>
                           </span>
                           <span className="text-emerald-400 font-mono text-[10px] shrink-0 font-bold">Direct Download ↓</span>
                         </a>
@@ -3348,7 +3350,7 @@ export default function NotesPage() {
                         >
                           <span className="flex items-center gap-1.5 truncate">
                             <span>🇬🇧</span>
-                            <span className="truncate">English Edition ({checkoutItem.plan === 'cheatsheet' ? '8 Pages Desk Sheet' : selectedSubject.pages})</span>
+                            <span className="truncate">English Edition ({checkoutItem.plan === 'cheatsheet' ? '22 Pages Edition' : selectedSubject.pages})</span>
                           </span>
                           <span className="text-emerald-400 font-mono text-[10px] shrink-0 font-bold">Direct Download ↓</span>
                         </a>
@@ -3707,14 +3709,16 @@ export default function NotesPage() {
                   type="button"
                   onClick={() => {
                     const targetSub = SUBJECTS.find(s => s.id === subId) || { id: subId, coverImage: cfg.cover, hasCheatSheet: true };
-                    const chosenPdf = `/downloads/${cfg.prefix}-22Page-${styleLabel}-${langLabel}.pdf`;
+                    setSelectedLanguage(selectedNoteLang);
                     setDualStyleModal(false);
                     handleDirectCheckout(
                       {
                         ...targetSub,
                         title: `${cfg.title} (22 Pages · ${selectedNoteStyle === 'minimalist' ? '2-Color Minimalist' : 'Handwritten Notebook'} · ${langLabel})`,
                         cheatSheetPages: '22 Pages Complete Edition',
-                        cheatSheetPdfEn: chosenPdf,
+                        cheatSheetPdfEn: `/downloads/${cfg.prefix}-22Page-${styleLabel}-English.pdf`,
+                        cheatSheetPdfHi: `/downloads/${cfg.prefix}-22Page-${styleLabel}-Hindi.pdf`,
+                        cheatSheetPdfGu: `/downloads/${cfg.prefix}-22Page-${styleLabel}-Gujarati.pdf`,
                       },
                       'cheatsheet'
                     );
