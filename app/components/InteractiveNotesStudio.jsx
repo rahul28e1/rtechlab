@@ -280,23 +280,23 @@ export function InteractiveNotesStudio({
 
   return (
     <div id="store-22" className="mb-14 scroll-mt-20 max-w-7xl mx-auto">
-      {/* Studio Brand Header + Category Filter Pills */}
-      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-5 px-1">
-        <div className="flex flex-wrap items-center gap-2.5">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/35 text-xs font-mono text-amber-300 font-bold">
+      {/* Studio Brand Header + Single-Row Centered Category Filter */}
+      <div className="flex flex-col items-center text-center gap-3.5 mb-6">
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-xs font-mono text-amber-300 font-semibold whitespace-nowrap">
             ⚡ RTechLab® Desk Studio · ₹22 (₹1/Page)
           </span>
           <button
             type="button"
             onClick={onWatchReel}
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/35 text-xs font-mono text-cyan-300 font-semibold transition-all cursor-pointer active:scale-95"
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-400/30 text-xs font-mono text-cyan-300 font-semibold transition-all cursor-pointer active:scale-95 whitespace-nowrap"
           >
             <span>▶ {isHindi ? '55s रील देखें' : 'Watch 55s Reel'}</span>
           </button>
         </div>
 
-        {/* Category Filter Tabs */}
-        <div className="flex flex-wrap items-center gap-2">
+        {/* Centered Single-Row Segmented Category Bar */}
+        <div className="inline-flex flex-wrap items-center justify-center gap-1.5 p-1.5 rounded-2xl bg-white/[0.03] border border-white/10">
           {CATEGORIES_META.map((cat) => {
             const active = activeCategory === cat.id;
             return (
@@ -304,10 +304,10 @@ export function InteractiveNotesStudio({
                 key={cat.id}
                 type="button"
                 onClick={() => handleSelectCategory(cat.id)}
-                className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+                className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
                   active
-                    ? 'bg-white text-black shadow-lg'
-                    : 'bg-white/[0.04] text-zinc-300 border border-white/10 hover:bg-white/[0.08] hover:text-white'
+                    ? 'bg-white text-black shadow-md'
+                    : 'text-zinc-300 hover:bg-white/[0.07] hover:text-white'
                 }`}
               >
                 <span>{cat.icon}</span>
