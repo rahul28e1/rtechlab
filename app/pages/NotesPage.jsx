@@ -2500,7 +2500,7 @@ export default function NotesPage() {
                           👑 The 6-Figure Placement Arsenal · Real-World Enterprise Advantage
                         </div>
                         <p className="text-xs text-emerald-200/90 leading-relaxed mb-2">
-                          Includes <strong>all {selectedSubject.bundleItems.length} specialized engineering guides</strong> ({selectedSubject.bundlePages}): English, Hindi &amp; Gujarati Core Guides + {selectedSubject.hasCheatSheet ? <strong className="text-amber-300">FREE ₹22 8-Page Desk Cheat Sheet + </strong> : ''}Top MNC Interview Vault + Practical Labs/Templates + Career Salary Blueprint + 1-Click ZIP Download.
+                          Includes <strong>all {selectedSubject.bundleItems.length} specialized engineering guides</strong> ({selectedSubject.bundlePages}): English, Hindi &amp; Gujarati Core Guides + {selectedSubject.hasCheatSheet ? <strong className="text-amber-300">FREE ₹22 22-Page Desk Cheat Sheet + </strong> : ''}Top MNC Interview Vault + Practical Labs/Templates + Career Salary Blueprint + 1-Click ZIP Download.
                         </p>
                         <div className="text-[11px] font-mono text-[#86868B]">
                           ✓ Personal Mentorship Email from Rahul Sir · 100% Lifetime Free Yearly Updates
