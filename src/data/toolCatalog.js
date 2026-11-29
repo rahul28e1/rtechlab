@@ -16,6 +16,7 @@ export const CATEGORIES = [
   { id: 'design', label: 'Graphic Design', blurb: 'Colour, ratio and print maths for social posts, UI and deliverable files.' },
   { id: 'fundamentals', label: 'Computer Fundamentals', blurb: 'Binary, units, ASCII and logic gates — the base every other subject sits on.' },
   { id: 'office', label: 'Microsoft Office 365', blurb: 'Excel formulas, shortcuts and data prep for assignments and office work.' },
+  { id: 'tally', label: 'Tally & GST Accounting', blurb: 'Official CBIC GST product/service rates, GST invoice & reverse tax calculator, Tally vouchers, 28 groups & TDS.' },
   { id: 'student', label: 'Student Toolkit', blurb: 'Typing practice, study timers, word limits, CGPA maths, citations and exam planning — the everyday college jobs.' },
 ];
 
@@ -361,6 +362,24 @@ export const TOOLS = [
     blurb: 'Convert report data between CSV and JSON without uploading it anywhere.',
     howTo: 'Paste CSV to get JSON, or paste JSON to get CSV. The header row becomes the JSON keys and the output is ready to copy into a sheet or an API test.',
     tags: ['CSV', 'JSON', 'Data prep'] },
+
+  // ── Tally & GST Accounting ────────────────────────────────────────────────
+  { slug: 'cbic-gst-rates', name: 'CBIC GST Product & HSN Rate Finder', category: 'tally', order: 1, featured: true, bestFor: 'india',
+    blurb: 'Search 2,078 official CBIC GST Goods & Services by product name, HSN/SAC code, or tax slab (0%, 5%, 12%, 18%, 28%).',
+    howTo: 'Type any product name (e.g. Laptop, Cement, Restaurant) or HSN/SAC code. Filter by Goods/Services or IGST slab and click a row for CGST/SGST/IGST & Cess.',
+    tags: ['CBIC', 'HSN/SAC', 'GST Rates'] },
+  { slug: 'gst-calculator', name: 'GST Invoice & Reverse GST Calculator', category: 'tally', order: 2, featured: true, bestFor: 'india',
+    blurb: 'Calculate CGST + SGST / IGST or extract taxable base via Reverse GST with a live Tally F8 Sales voucher preview.',
+    howTo: 'Enter the amount, pick Add GST or Reverse GST, choose Intra-State vs Inter-State and select your slab (5%, 12%, 18%, 28%).',
+    tags: ['GST', 'Reverse Tax', 'F8 Sales'] },
+  { slug: 'tally-vouchers', name: 'Tally Voucher & 28-Group Finder', category: 'tally', order: 3, featured: true, bestFor: 'india',
+    blurb: 'Instant lookup for Tally Prime F4–F9 / Alt+F5 vouchers, Dr/Cr rules, and 28 predefined Ledger Groups.',
+    howTo: 'Type a voucher key (F8, Alt+F5) or any ledger name (Rent, Debtors, CGST) to see its Tally group and Balance Sheet / P&L placement.',
+    tags: ['Tally Prime', 'Vouchers', '28 Groups'] },
+  { slug: 'tds-calculator', name: 'TDS Section & Journal Calculator', category: 'tally', order: 4, bestFor: 'india',
+    blurb: 'Check 194C, 194J, 194I, 194H & 194Q thresholds, calculate TDS deducted, and generate the F7 Tally Journal entry.',
+    howTo: 'Choose the TDS section and enter the bill amount (excluding GST). Threshold, TDS amount, net payable and Tally F7 entry appear automatically.',
+    tags: ['TDS', '194C/194J', 'F7 Journal'] },
 
   // ── Student Toolkit ───────────────────────────────────────────────────────
   { slug: 'typing-test', name: 'Typing Speed Test (WPM)', category: 'student', order: 1, featured: true, bestFor: 'both',

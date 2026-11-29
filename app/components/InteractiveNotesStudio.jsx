@@ -32,7 +32,7 @@ const SUBJECTS_22 = [
       'GST इनवॉइस, चेक BRS व TDS 26Q मैट्रिक्स',
       '5-पेज फ्री प्रिव्यू · दोनों स्टाइल्स में',
     ],
-    tools: ['office-toolkit', 'vlookup-converter', 'date-calculator', 'csv-json'],
+    tools: ['cbic-gst-rates', 'gst-calculator', 'tally-vouchers', 'tds-calculator'],
     quizTo: '/quiz/tally',
     quizLabel: 'Tally & Accounting Quiz',
     quizLabelHi: 'Tally व अकाउंटिंग क्विज़',

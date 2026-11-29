@@ -40,6 +40,7 @@ import { JsonFormatter, RegexTester, EmbeddingCost, RagChunkPlanner, ContextWind
 import { PaletteGenerator, ColorConverter, DpiCalculator, GradientGenerator, ImageResizer } from './designExtra';
 import { NumberDrill, AsciiTable, DataRateConverter, LogicGates, FileSizeEstimator } from './fundamentalsExtra';
 import { VlookupConverter, DateCalculator, CsvJson } from './officeExtra';
+import { CbicGstFinder, GstInvoiceCalculator, TallyVoucherFinder, TdsCalculator } from './tallyTools';
 
 export const TOOL_COMPONENTS = {
   // Networking
@@ -151,6 +152,12 @@ export const TOOL_COMPONENTS = {
   'vlookup-converter': VlookupConverter,
   'date-calculator': DateCalculator,
   'csv-json': CsvJson,
+
+  // Tally & GST Accounting
+  'cbic-gst-rates': CbicGstFinder,
+  'gst-calculator': GstInvoiceCalculator,
+  'tally-vouchers': TallyVoucherFinder,
+  'tds-calculator': TdsCalculator,
 };
 
 export const getToolComponent = (slug) => TOOL_COMPONENTS[slug] || null;
