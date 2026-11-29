@@ -560,7 +560,7 @@ export function NotesHiPage() {
             </p>
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-bold">
               <span>🎁</span>
-              <span>मुफ़्त बोनस: ₹149 सूट चुनने पर ₹22 की 8-पेज डेस्क चीट शीट (EN/HI/GU) बिल्कुल FREE मिलेगी!</span>
+              <span>मुफ़्त बोनस: ₹149 सूट चुनने पर ₹22 की 22-पेज डेस्क चीट शीट (EN/HI/GU) बिल्कुल FREE मिलेगी!</span>
             </div>
           </div>
 

@@ -1260,10 +1260,10 @@ export default function NotesPage() {
     let title = `${sub.title} (Complete Career Accelerator Suite)`;
     let price = 149;
     if (plan === 'cheatsheet') {
-      title = `${sub.title} (⚡ 8-Page Desk Reference & Cheat Sheet)`;
+      title = `${sub.title} (⚡ 22-Page Desk Reference & Cheat Sheet)`;
       price = 22;
     } else if (plan === 'single') {
-      title = `${sub.title} (📘 Core Master Pass - 51 Pages)`;
+      title = `${sub.title} (📘 Core Master Pass - ${sub.pages || 'Master Guide'})`;
       price = 49;
     }
     setCheckoutItem({
@@ -1279,10 +1279,10 @@ export default function NotesPage() {
     let title = `${selectedSubject.title} (Complete Career Accelerator Suite)`;
     let price = 149;
     if (modalSelectedPlan === 'cheatsheet') {
-      title = `${selectedSubject.title} (⚡ 8-Page Desk Reference & Cheat Sheet)`;
+      title = `${selectedSubject.title} (⚡ 22-Page Desk Reference & Cheat Sheet)`;
       price = 22;
     } else if (modalSelectedPlan === 'single') {
-      title = `${selectedSubject.title} (📘 Core Master Pass - Complete Guide)`;
+      title = `${selectedSubject.title} (📘 Core Master Pass - ${selectedSubject.pages || 'Complete Guide'})`;
       price = 49;
     }
     setCheckoutItem({
@@ -1422,7 +1422,7 @@ export default function NotesPage() {
           <div id="store-49" className="mb-6 scroll-mt-20 animate-fadeIn">
           <div className="text-center max-w-2xl mx-auto mb-6">
             <h2 className="text-xl sm:text-3xl font-black text-white tracking-tight mb-1.5">
-              📘 51-Page Master Handbooks (@ ₹49) &amp; Career Suites (@ ₹149)
+              📘 Master Handbooks (@ ₹49 · 44–113 Pages) &amp; Career Suites (@ ₹149)
             </h2>
             <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed mx-auto max-w-lg">
               Comprehensive theory &amp; architectures. Tap any track below to preview real sample pages.
@@ -1818,7 +1818,7 @@ export default function NotesPage() {
                     </div>
                     <div className="flex items-center gap-2 text-xs text-amber-200 bg-amber-500/10 border border-amber-400/30 px-2.5 py-1.5 rounded-lg">
                       <span className="text-amber-400 font-bold shrink-0">🎁</span>
-                      <span><strong>FREE BONUS: ₹22 8-Page Quick Desk Cheat Sheet</strong> (EN/HI/GU + 150 Shortcuts Wall Included!)</span>
+                      <span><strong>FREE BONUS: ₹22 22-Page Quick Desk Cheat Sheet</strong> (EN/HI/GU + 150 Shortcuts Wall Included!)</span>
                     </div>
                     <div className="flex items-center gap-2 text-xs text-white">
                       <span className="text-emerald-400 font-bold shrink-0">✓</span>
@@ -2307,7 +2307,7 @@ export default function NotesPage() {
                 </h3>
                 <p className="text-xs text-[#86868B] max-w-lg mx-auto leading-relaxed">
                   {selectedSubject.hasCheatSheet
-                    ? `Choose between the 8-Page Desk Cheat Sheet at ₹22, the ${selectedSubject.pages} at ₹49, or the complete Career Accelerator Suite at ₹149:`
+                    ? `Choose between the 22-Page Desk Cheat Sheet at ₹22, the ${selectedSubject.pages} at ₹49, or the complete Career Accelerator Suite at ₹149:`
                     : 'Choose between the standalone theory handbook at ₹49 or upgrade to the complete Career Accelerator Suite (+Interview Vault, Labs & Salary Blueprint) for just +₹100 extra:'}
                 </p>
               </div>
@@ -2361,7 +2361,7 @@ export default function NotesPage() {
                       <div>
                         <div className="flex items-center gap-2 mb-1 flex-wrap">
                           <span className="font-bold text-white text-sm sm:text-base">
-                            ⚡ 8-Page Desk Reference &amp; Cheat Sheet
+                            ⚡ 22-Page Desk Reference &amp; Cheat Sheet
                           </span>
                           <span className="text-[9px] font-mono px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-extrabold border border-amber-500/40">
                             🔥 DAILY DESK COMPANION · ₹22 ONLY
@@ -2374,8 +2374,8 @@ export default function NotesPage() {
                         </div>
                         <p className="text-xs text-[#D2D2D7] leading-relaxed">
                           {selectedSubject.id === 'tally'
-                            ? 'Ultra-dense 8-page desk companion with Bestseller Cover, 15 Primary + 13 Secondary Groups, 24 Vouchers, Rule 46 GST invoice structure, CTS-2010 cheque BRS & Form 26Q calendar. (Available in Hindi, English, Gujarati).'
-                            : 'Ultra-dense 8-page desk companion with Bestseller Cover, XLOOKUP, Dynamic Arrays (#), LET, TEXTSPLIT, Power Query ETL, Word Legal Styles, Morph Transitions & Outlook 4D Inbox Zero. (Available in Hindi, English, Gujarati).'}
+                            ? 'Complete 22-page desk companion with Bestseller Cover, 15 Primary + 13 Secondary Groups, 24 Vouchers, Rule 46 GST invoice structure, CTS-2010 cheque BRS & Form 26Q calendar. (Available in Hindi, English, Gujarati).'
+                            : 'Complete 22-page desk companion with Bestseller Cover, XLOOKUP, Dynamic Arrays (#), LET, TEXTSPLIT, Power Query ETL, Word Legal Styles, Morph Transitions & Outlook 4D Inbox Zero. (Available in Hindi, English, Gujarati).'}
                         </p>
                       </div>
                     </div>
@@ -2458,8 +2458,8 @@ export default function NotesPage() {
                         </div>
                         <p className="text-xs text-emerald-200/90 leading-relaxed">
                           {selectedSubject.id === 'tally'
-                            ? 'Includes 8-Page Desk Sheet + 51-Page Master Guide (All 3 Languages) + Top 50 Accountant Interview Vault + 50 Real Invoices Workbook + TDS Practice Set + Direct Rahul Sir Mentorship!'
-                            : 'Includes 8-Page Desk Sheet + 113-Page Master Guide (All 3 Languages) + Top 100 Shortcuts & 50 MIS Placement Vault + 6 Real Lab Files (.xlsx & .docx) + Direct Rahul Sir Mentorship!'}
+                            ? 'Includes 22-Page Desk Sheet + 51-Page Master Guide (All 3 Languages) + Top 50 Accountant Interview Vault + 50 Real Invoices Workbook + TDS Practice Set + Direct Rahul Sir Mentorship!'
+                            : 'Includes 22-Page Desk Sheet + 113-Page Master Guide (All 3 Languages) + Top 100 Shortcuts & 50 MIS Placement Vault + 6 Real Lab Files (.xlsx & .docx) + Direct Rahul Sir Mentorship!'}
                         </p>
                       </div>
                     </div>
@@ -2662,7 +2662,7 @@ export default function NotesPage() {
                 >
                   {modalSelectedPlan === 'cheatsheet' ? (
                     <>
-                      <span>Proceed with ₹22 Quick Desk Reference (8-Page PDF)</span>
+                      <span>Proceed with ₹22 Quick Desk Reference (22-Page PDF)</span>
                       <span>→</span>
                     </>
                   ) : modalSelectedPlan === 'bundle' ? (
