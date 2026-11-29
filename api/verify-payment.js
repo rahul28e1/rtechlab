@@ -11,6 +11,7 @@ async function processVerifyLogic(data) {
     email = '',
     phone = '',
     language = 'en',
+    style = '',
     subject = 'fundamentals',
     subjectTitle = 'Computer Fundamentals',
     plan = 'single',
@@ -72,13 +73,13 @@ async function processVerifyLogic(data) {
       coreEn: `${baseUrl}/downloads/Tally-Prime-English-Edition-1.pdf`,
       coreHi: `${baseUrl}/downloads/Tally-Prime-Hindi-Edition-1.pdf`,
       coreGu: `${baseUrl}/downloads/Tally-Prime-Gujarati-Edition-1.pdf`,
-      cheatSheetEn: `${baseUrl}/downloads/Tally-Prime-Quick-Desk-Reference-Cheat-Sheet-English.pdf`,
-      cheatSheetHi: `${baseUrl}/downloads/Tally-Prime-Quick-Desk-Reference-Cheat-Sheet-Edition-1.pdf`,
-      cheatSheetGu: `${baseUrl}/downloads/Tally-Prime-Quick-Desk-Reference-Cheat-Sheet-Gujarati.pdf`,
+      cheatSheetEn: `${baseUrl}/downloads/Tally-Prime-22Page-Minimalist-English.pdf`,
+      cheatSheetHi: `${baseUrl}/downloads/Tally-Prime-22Page-Minimalist-Hindi.pdf`,
+      cheatSheetGu: `${baseUrl}/downloads/Tally-Prime-22Page-Minimalist-Gujarati.pdf`,
       bundleZip: `${baseUrl}/downloads/Tally-Prime-Career-Accelerator-Bundle.zip`,
       bundleZipSize: '15.2 MB',
       pages: '51 Pages',
-      cheatSheetPages: '8 Pages',
+      cheatSheetPages: '22 Pages',
     },
     ai: {
       title: 'Artificial Intelligence Mastery',
@@ -136,15 +137,38 @@ async function processVerifyLogic(data) {
     },
   };
 
+  const CHEATSHEET_22P_PREFIX = {
+    tally: 'Tally-Prime',
+    'office-365': 'Office-365',
+    office365: 'Office-365',
+    linux: 'Linux-Shell-Mastery',
+    hacking: 'Ethical-Hacking-Security',
+    'ethical-hacking': 'Ethical-Hacking-Security',
+    ccna: 'Cisco-CCNA-200-301',
+    ai: 'AI-Prompt-Engineering',
+    python: 'Python-Programming-Automation',
+    git: 'Git-GitHub-Mastery',
+  };
+
   const subjectInfo = SUBJECT_CATALOG[subject] || SUBJECT_CATALOG.fundamentals;
   const isCheatSheetPlan = enforcedPlan === 'cheatsheet';
+  const resolvedStyle =
+    String(style).toLowerCase() === 'handwritten' || String(subjectTitle).toLowerCase().includes('handwritten')
+      ? 'Handwritten'
+      : 'Minimalist';
+  const resolvedLangName = language === 'gu' ? 'Gujarati' : (language === 'hi' ? 'Hindi' : 'English');
+  const prefix22 = CHEATSHEET_22P_PREFIX[String(subject).toLowerCase()];
+
   const coreDownloadUrl = isCheatSheetPlan
-    ? (language === 'gu'
-        ? (subjectInfo.cheatSheetGu || subjectInfo.cheatSheetHi)
-        : (language === 'hi' ? subjectInfo.cheatSheetHi : (subjectInfo.cheatSheetEn || subjectInfo.cheatSheetHi)))
+    ? (prefix22
+        ? `${baseUrl}/downloads/${prefix22}-22Page-${resolvedStyle}-${resolvedLangName}.pdf`
+        : (language === 'gu'
+            ? (subjectInfo.cheatSheetGu || subjectInfo.cheatSheetHi)
+            : (language === 'hi' ? subjectInfo.cheatSheetHi : (subjectInfo.cheatSheetEn || subjectInfo.cheatSheetHi))))
     : (language === 'gu'
         ? (subjectInfo.coreGu || subjectInfo.coreHi)
         : (language === 'hi' ? subjectInfo.coreHi : subjectInfo.coreEn));
+  const displayPages = isCheatSheetPlan ? `22 Pages · ${resolvedStyle}` : subjectInfo.pages;
   const alternateDownloadUrl = language === 'hi' ? subjectInfo.coreEn : subjectInfo.coreHi;
   const bundleZipUrl = subjectInfo.bundleZip;
   const resolvedSubjectTitle = subjectTitle || subjectInfo.title;
@@ -195,7 +219,7 @@ async function processVerifyLogic(data) {
           ` : `
             <div style="margin: 14px 0;">
               <a href="${coreDownloadUrl}" download style="display: block; background: #10b981; color: #000000; font-weight: 900; font-size: 15px; padding: 14px 20px; border-radius: 8px; text-decoration: none; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);">
-                ⚡ DOWNLOAD MASTER PDF (${languageLabel} Edition - ${subjectInfo.pages})
+                ⚡ DOWNLOAD ${isCheatSheetPlan ? '22-PAGE PDF' : 'MASTER PDF'} (${languageLabel} Edition - ${displayPages})
               </a>
             </div>
           `}
@@ -220,7 +244,7 @@ async function processVerifyLogic(data) {
                 </a>
               ` : `
                 <a href="${coreDownloadUrl}" download style="display: block; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: #10b981; text-decoration: none; padding: 10px 14px; border-radius: 6px; font-size: 13px; font-weight: 600;">
-                  📥 Direct Download ${languageLabel} Master PDF (${subjectInfo.pages}) &rarr;
+                  📥 Direct Download ${languageLabel} ${isCheatSheetPlan ? '22-Page PDF' : 'Master PDF'} (${displayPages}) &rarr;
                 </a>
               `}
             </div>

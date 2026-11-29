@@ -1135,6 +1135,7 @@ export default function NotesPage() {
                 email: studentEmail,
                 phone: studentPhone,
                 language: selectedLanguage,
+                style: selectedNoteStyle,
                 subject: selectedSubject.id,
                 subjectTitle: selectedSubject.title,
                 plan: checkoutItem.plan,
