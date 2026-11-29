@@ -283,13 +283,13 @@ export function InteractiveNotesStudio({
       {/* Studio Brand Header + Single-Row Centered Category Filter */}
       <div className="flex flex-col items-center text-center gap-3.5 mb-6">
         <div className="flex flex-wrap items-center justify-center gap-2">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-xs font-mono text-amber-300 font-semibold whitespace-nowrap">
-            ⚡ RTechLab® Desk Studio · ₹22 (₹1/Page)
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-xs font-mono text-zinc-300 font-medium whitespace-nowrap">
+            RTechLab® Desk Studio · ₹22 (₹1/Page)
           </span>
           <button
             type="button"
             onClick={onWatchReel}
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-400/30 text-xs font-mono text-cyan-300 font-semibold transition-all cursor-pointer active:scale-95 whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-xs font-mono text-zinc-300 hover:text-white font-medium transition-all cursor-pointer active:scale-95 whitespace-nowrap"
           >
             <span>▶ {isHindi ? '55s रील देखें' : 'Watch 55s Reel'}</span>
           </button>
@@ -307,7 +307,7 @@ export function InteractiveNotesStudio({
                 className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
                   active
                     ? 'bg-white text-black shadow-md'
-                    : 'text-zinc-300 hover:bg-white/[0.07] hover:text-white'
+                    : 'text-zinc-400 hover:bg-white/[0.06] hover:text-white'
                 }`}
               >
                 <span>{cat.icon}</span>
@@ -329,8 +329,8 @@ export function InteractiveNotesStudio({
               onClick={() => handleSelectSubject(sub.id)}
               className={`shrink-0 flex items-center gap-3 px-3.5 py-2.5 rounded-2xl border transition-all cursor-pointer text-left ${
                 isSelected
-                  ? 'bg-gradient-to-r from-amber-500/15 to-cyan-500/15 border-amber-400/60 shadow-lg shadow-amber-500/10'
-                  : 'bg-white/[0.03] border-white/10 hover:border-white/25 hover:bg-white/[0.06]'
+                  ? 'bg-white/[0.09] border-white/40 shadow-lg'
+                  : 'bg-white/[0.02] border-white/[0.08] hover:border-white/20 hover:bg-white/[0.05]'
               }`}
             >
               <img
@@ -339,10 +339,10 @@ export function InteractiveNotesStudio({
                 className="w-9 h-12 rounded-lg object-cover border border-white/15 shrink-0"
               />
               <div>
-                <div className={`text-xs sm:text-sm font-bold leading-tight ${isSelected ? 'text-white' : 'text-zinc-200'}`}>
+                <div className={`text-xs sm:text-sm font-semibold leading-tight ${isSelected ? 'text-white' : 'text-zinc-300'}`}>
                   {isHindi ? sub.titleHi : sub.title}
                 </div>
-                <div className="text-[10px] font-mono text-amber-300 mt-0.5">
+                <div className="text-[10px] font-mono text-zinc-400 mt-0.5">
                   ₹22 · 22 Pages · EN/HI/GU
                 </div>
               </div>
@@ -354,17 +354,17 @@ export function InteractiveNotesStudio({
       {/* SPLIT WORKSPACE: LEFT = Notes Details & Checkout | RIGHT = Live 5-Page Preview */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         {/* LEFT PANEL: Selected Note Details, Style/Language & Checkout */}
-        <div className="lg:col-span-5 rounded-3xl bg-[#111216] border border-white/[0.12] p-6 sm:p-7 flex flex-col justify-between shadow-2xl">
+        <div className="lg:col-span-5 rounded-3xl bg-[#111216] border border-white/[0.1] p-6 sm:p-7 flex flex-col justify-between shadow-2xl">
           <div>
             {/* RTechLab Official Header */}
-            <div className="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-white/10">
+            <div className="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-white/[0.08]">
               <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="text-[11px] font-mono uppercase tracking-wider text-emerald-300 font-bold">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-300 font-semibold">
                   RTechLab® Verified Edition
                 </span>
               </div>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/[0.06] text-zinc-300 border border-white/10">
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/[0.05] text-zinc-400 border border-white/[0.08]">
                 {activeSub.badge}
               </span>
             </div>
@@ -386,14 +386,14 @@ export function InteractiveNotesStudio({
                 <img
                   src={activeSub.cover}
                   alt={activeSub.title}
-                  className="w-20 h-28 rounded-xl object-cover border border-white/20 shadow-lg group-hover:scale-[1.03] transition-transform"
+                  className="w-20 h-28 rounded-xl object-cover border border-white/15 shadow-lg group-hover:scale-[1.03] transition-transform"
                 />
-                <span className="absolute bottom-1 right-1 text-[9px] font-mono px-1.5 py-0.5 rounded bg-black/80 text-amber-300 border border-white/15">
+                <span className="absolute bottom-1 right-1 text-[9px] font-mono px-1.5 py-0.5 rounded bg-black/80 text-zinc-200 border border-white/15">
                   🔍
                 </span>
               </button>
               <div>
-                <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight leading-snug">
+                <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight leading-snug">
                   {isHindi ? activeSub.titleHi : activeSub.title}
                 </h3>
                 <p className="text-xs text-zinc-400 mt-1">
@@ -402,9 +402,9 @@ export function InteractiveNotesStudio({
                     : '22-Page Printable Desk Reference · By Rahul Patel (10+ Yrs Exp)'}
                 </p>
                 <div className="flex items-baseline gap-2 mt-2.5">
-                  <span className="text-3xl font-black text-white">₹22</span>
+                  <span className="text-3xl font-extrabold text-white">₹22</span>
                   <span className="text-xs font-mono text-zinc-500 line-through">₹99</span>
-                  <span className="text-[10px] font-mono text-emerald-400 font-bold bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
+                  <span className="text-[10px] font-mono text-emerald-400 font-semibold bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
                     ₹1 / PAGE
                   </span>
                 </div>
@@ -415,7 +415,7 @@ export function InteractiveNotesStudio({
             <ul className="space-y-2 mb-5 text-xs sm:text-sm text-zinc-300 bg-white/[0.02] border border-white/[0.06] rounded-2xl p-4">
               {(isHindi ? activeSub.bulletsHi : activeSub.bullets).map((b, idx) => (
                 <li key={idx} className="flex items-start gap-2">
-                  <span className="text-amber-400 font-bold mt-0.5">✓</span>
+                  <span className="text-zinc-400 font-bold mt-0.5">✓</span>
                   <span>{b}</span>
                 </li>
               ))}
@@ -424,30 +424,30 @@ export function InteractiveNotesStudio({
             {/* Style Selector */}
             <div className="mb-4">
               <div className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider mb-1.5">
-                {isHindi ? '1. स्टाइल चुनें (राइट में लाइव प्रिव्यू देखें)' : '1. Choose Style (Live Preview on Right)'}
+                {isHindi ? '1. स्टाइल चुनें' : '1. Choose Style'}
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
                   onClick={() => setStyleChoice('minimalist')}
-                  className={`py-2 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                  className={`py-2 px-3 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
                     styleChoice === 'minimalist'
-                      ? 'bg-cyan-500/20 border-cyan-400 text-cyan-200'
+                      ? 'bg-white text-black border-white'
                       : 'bg-white/[0.03] border-white/10 text-zinc-400 hover:text-white'
                   }`}
                 >
-                  📐 Minimalist Print
+                  Minimalist Print
                 </button>
                 <button
                   type="button"
                   onClick={() => setStyleChoice('handwritten')}
-                  className={`py-2 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                  className={`py-2 px-3 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
                     styleChoice === 'handwritten'
-                      ? 'bg-amber-500/20 border-amber-400 text-amber-200'
+                      ? 'bg-white text-black border-white'
                       : 'bg-white/[0.03] border-white/10 text-zinc-400 hover:text-white'
                   }`}
                 >
-                  ✍️ Handwritten Ink
+                  Handwritten Ink
                 </button>
               </div>
             </div>
@@ -455,21 +455,21 @@ export function InteractiveNotesStudio({
             {/* Language Selector */}
             <div className="mb-5">
               <div className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider mb-1.5">
-                {isHindi ? '2. भाषा चुनें (English / हिंदी / ગુજરાતી)' : '2. Choose Language (EN / HI / GU)'}
+                {isHindi ? '2. भाषा चुनें' : '2. Choose Language'}
               </div>
               <div className="grid grid-cols-3 gap-2">
                 {[
-                  { id: 'en', label: '🇬🇧 English' },
-                  { id: 'hi', label: '🇮🇳 हिंदी' },
-                  { id: 'gu', label: '🇮🇳 ગુજરાતી' },
+                  { id: 'en', label: 'English' },
+                  { id: 'hi', label: 'हिंदी' },
+                  { id: 'gu', label: 'ગુજરાતી' },
                 ].map((l) => (
                   <button
                     key={l.id}
                     type="button"
                     onClick={() => setLangChoice(l.id)}
-                    className={`py-2 px-2 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                    className={`py-2 px-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
                       langChoice === l.id
-                        ? 'bg-emerald-500/20 border-emerald-400 text-emerald-200'
+                        ? 'bg-white text-black border-white'
                         : 'bg-white/[0.03] border-white/10 text-zinc-400 hover:text-white'
                     }`}
                   >
@@ -481,36 +481,36 @@ export function InteractiveNotesStudio({
           </div>
 
           {/* Primary Actions: Buy Full 22P + Download Free 5P */}
-          <div className="space-y-2.5 pt-3 border-t border-white/10">
+          <div className="space-y-2.5 pt-3 border-t border-white/[0.08]">
             <button
               type="button"
               onClick={() => onBuy22(activeSub, styleChoice, langChoice)}
-              className="btn-shine-2s w-full py-3.5 px-5 rounded-full bg-white hover:bg-zinc-200 text-black text-sm font-extrabold transition-all shadow-xl active:scale-[0.99] cursor-pointer flex items-center justify-center gap-2"
+              className="w-full py-3.5 px-5 rounded-full bg-emerald-400 hover:bg-emerald-300 text-black text-sm font-bold transition-all shadow-lg active:scale-[0.99] cursor-pointer flex items-center justify-center gap-2"
             >
               <span>
-                ⚡ {isHindi ? `पूरे 22 पेजेस अनलॉक करें — ₹22 (${styleLabel} · ${langLabel})` : `Unlock Full 22 Pages — ₹22 (${styleLabel} · ${langLabel})`}
+                {isHindi ? `पूरे 22 पेजेस अनलॉक करें — ₹22 (${styleLabel} · ${langLabel})` : `Unlock Full 22 Pages — ₹22 (${styleLabel} · ${langLabel})`}
               </span>
               <span>→</span>
             </button>
             <a
               href={freePdfHref}
               download
-              className="w-full py-2.5 px-4 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-zinc-200 text-xs font-semibold transition-all flex items-center justify-center gap-2"
+              className="w-full py-2.5 px-4 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-zinc-300 hover:text-white text-xs font-semibold transition-all flex items-center justify-center gap-2"
             >
-              <span>⬇ {isHindi ? `5-पेज फ्री सैंपल PDF डाउनलोड करें (${styleLabel} · ${langLabel})` : `Download 5-Page Free Sample PDF (${styleLabel} · ${langLabel})`}</span>
+              <span>⬇ {isHindi ? `5-पेज फ्री सैंपल PDF डाउनलोड करें` : `Download 5-Page Free Sample PDF`}</span>
             </a>
           </div>
         </div>
 
         {/* RIGHT PANEL: Always-Open Live 5-Page Preview Studio */}
-        <div className="lg:col-span-7 rounded-3xl bg-[#0b0d12] border border-white/[0.12] p-5 sm:p-6 flex flex-col justify-between shadow-2xl">
+        <div className="lg:col-span-7 rounded-3xl bg-[#0b0d12] border border-white/[0.1] p-5 sm:p-6 flex flex-col justify-between shadow-2xl">
           {/* Top Preview Controls */}
-          <div className="flex flex-wrap items-center justify-between gap-2.5 mb-4 pb-3 border-b border-white/10">
+          <div className="flex flex-wrap items-center justify-between gap-2.5 mb-4 pb-3 border-b border-white/[0.08]">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold text-white">
-                👁️ {isHindi ? '5-पेज लाइव प्रिव्यू:' : '5-Page Live Preview:'}
+              <span className="text-xs font-semibold text-white">
+                {isHindi ? '5-पेज लाइव प्रिव्यू' : '5-Page Preview'}
               </span>
-              <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">
+              <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-white/[0.05] text-zinc-300 border border-white/10">
                 {styleLabel} · {langLabel}
               </span>
             </div>
@@ -524,13 +524,13 @@ export function InteractiveNotesStudio({
                 className={`w-8 h-8 rounded-full border text-sm font-bold flex items-center justify-center transition-all ${
                   previewPage === 1
                     ? 'border-white/5 text-white/25 cursor-not-allowed'
-                    : 'border-white/20 text-white bg-white/[0.06] hover:bg-white/[0.15] cursor-pointer active:scale-95'
+                    : 'border-white/15 text-white bg-white/[0.05] hover:bg-white/[0.12] cursor-pointer active:scale-95'
                 }`}
                 aria-label="Previous preview page"
               >
                 ‹
               </button>
-              <span className="text-xs font-mono text-zinc-300 min-w-[44px] text-center">
+              <span className="text-xs font-mono text-zinc-400 min-w-[44px] text-center">
                 <strong className="text-white">{previewPage}</strong> / 5
               </span>
               <button
@@ -540,7 +540,7 @@ export function InteractiveNotesStudio({
                 className={`w-8 h-8 rounded-full border text-sm font-bold flex items-center justify-center transition-all ${
                   previewPage === 5
                     ? 'border-white/5 text-white/25 cursor-not-allowed'
-                    : 'border-white/20 text-white bg-white/[0.06] hover:bg-white/[0.15] cursor-pointer active:scale-95'
+                    : 'border-white/15 text-white bg-white/[0.05] hover:bg-white/[0.12] cursor-pointer active:scale-95'
                 }`}
                 aria-label="Next preview page"
               >
@@ -550,7 +550,7 @@ export function InteractiveNotesStudio({
           </div>
 
           {/* Preview Canvas */}
-          <div className="relative flex-1 flex items-center justify-center rounded-2xl bg-black/50 border border-white/[0.08] p-3 sm:p-4 min-h-[360px] sm:min-h-[480px]">
+          <div className="relative flex-1 flex items-center justify-center rounded-2xl bg-black/40 border border-white/[0.06] p-3 sm:p-4 min-h-[360px] sm:min-h-[480px]">
             <img
               key={previewImgSrc}
               src={previewImgSrc}
@@ -560,7 +560,7 @@ export function InteractiveNotesStudio({
           </div>
 
           {/* Preview Footer Caption */}
-          <div className="flex flex-wrap items-center justify-between gap-2 mt-3.5 pt-3 border-t border-white/10 text-[11px] font-mono text-zinc-400">
+          <div className="flex flex-wrap items-center justify-between gap-2 mt-3.5 pt-3 border-t border-white/[0.08] text-[11px] font-mono text-zinc-400">
             <span>
               {isHindi
                 ? `पेज ${previewPage} / 5 · यही 5 पेजेस फ्री PDF डाउनलोड में मिलेंगे`
@@ -570,12 +570,12 @@ export function InteractiveNotesStudio({
               <button
                 type="button"
                 onClick={() => onBuy22(activeSub, styleChoice, langChoice)}
-                className="text-emerald-300 hover:text-emerald-200 font-bold underline underline-offset-4 cursor-pointer"
+                className="text-emerald-400 hover:text-emerald-300 font-semibold underline underline-offset-4 cursor-pointer"
               >
                 {isHindi ? 'फुल 22 पेजेस अनलॉक करें (₹22) →' : 'Unlock Pages 6–22 Now (₹22) →'}
               </button>
             ) : (
-              <span className="text-emerald-400 font-semibold">
+              <span className="text-zinc-400">
                 {isHindi ? 'प्रिंट-रेडी A4 · बिना एड्स 22P' : 'Print-Ready A4 · Clean 22P Full PDF'}
               </span>
             )}
@@ -584,11 +584,11 @@ export function InteractiveNotesStudio({
       </div>
 
       {/* BOTTOM STRIP: Topic-Related Free RTechLab Tools & Quiz */}
-      <div className="mt-6 rounded-3xl bg-white/[0.025] border border-white/[0.1] p-5 sm:p-6">
+      <div className="mt-6 rounded-3xl bg-white/[0.02] border border-white/[0.08] p-5 sm:p-6">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
           <div>
-            <span className="text-[11px] font-mono uppercase tracking-wider text-cyan-300 font-bold">
-              🛠️ {isHindi ? 'टॉपिक से जुड़े फ्री प्रैक्टिस टूल्स' : 'Free Topic-Related Practice Tools'}
+            <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-400 font-semibold">
+              {isHindi ? 'टॉपिक से जुड़े फ्री प्रैक्टिस टूल्स' : 'Free Topic-Related Practice Tools'}
             </span>
             <h4 className="text-base sm:text-lg font-bold text-white mt-0.5">
               {isHindi
@@ -598,7 +598,7 @@ export function InteractiveNotesStudio({
           </div>
           <Link
             to={isHindi ? '/hi/tools' : '/tools'}
-            className="text-xs font-mono text-amber-300 hover:text-amber-200 underline underline-offset-4"
+            className="text-xs font-mono text-zinc-300 hover:text-white underline underline-offset-4"
           >
             {isHindi ? 'सभी 40+ फ्री टूल्स देखें →' : 'Explore All 40+ Free Tools →'}
           </Link>
@@ -609,16 +609,16 @@ export function InteractiveNotesStudio({
             <Link
               key={tool.slug}
               to={isHindi ? `/hi/tools/${tool.slug}` : `/tools/${tool.slug}`}
-              className="group p-4 rounded-2xl bg-[#111216] hover:bg-white/[0.06] border border-white/10 hover:border-cyan-400/40 transition-all flex flex-col justify-between"
+              className="group p-4 rounded-2xl bg-[#111216] hover:bg-white/[0.05] border border-white/[0.08] hover:border-white/25 transition-all flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-1.5">
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-400/20">
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/[0.05] text-zinc-300 border border-white/10">
                     FREE TOOL
                   </span>
-                  <span className="text-xs text-zinc-500 group-hover:text-cyan-300 transition-colors">→</span>
+                  <span className="text-xs text-zinc-500 group-hover:text-white transition-colors">→</span>
                 </div>
-                <div className="text-sm font-bold text-white group-hover:text-cyan-200 transition-colors">
+                <div className="text-sm font-bold text-white">
                   {tool.name}
                 </div>
                 <p className="text-[11px] text-zinc-400 mt-1 line-clamp-2 leading-relaxed">
@@ -627,7 +627,7 @@ export function InteractiveNotesStudio({
               </div>
               <div className="flex flex-wrap gap-1 mt-2.5">
                 {(tool.tags || []).slice(0, 2).map((tg) => (
-                  <span key={tg} className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-white/[0.05] text-zinc-400">
+                  <span key={tg} className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-white/[0.04] text-zinc-400">
                     {tg}
                   </span>
                 ))}
@@ -638,25 +638,25 @@ export function InteractiveNotesStudio({
           {/* Matching Free Quiz Card */}
           <Link
             to={isHindi ? `/hi${activeSub.quizTo}` : activeSub.quizTo}
-            className="group p-4 rounded-2xl bg-gradient-to-br from-emerald-500/15 to-cyan-500/10 hover:from-emerald-500/25 hover:to-cyan-500/20 border border-emerald-400/35 transition-all flex flex-col justify-between"
+            className="group p-4 rounded-2xl bg-[#111216] hover:bg-white/[0.05] border border-white/[0.08] hover:border-emerald-400/40 transition-all flex flex-col justify-between"
           >
             <div>
               <div className="flex items-center justify-between gap-2 mb-1.5">
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-bold">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-semibold">
                   PRACTICE QUIZ
                 </span>
-                <span className="text-xs text-emerald-300">→</span>
+                <span className="text-xs text-zinc-400 group-hover:text-emerald-400">→</span>
               </div>
               <div className="text-sm font-bold text-white">
                 {isHindi ? activeSub.quizLabelHi : activeSub.quizLabel}
               </div>
-              <p className="text-[11px] text-zinc-300 mt-1 leading-relaxed">
+              <p className="text-[11px] text-zinc-400 mt-1 leading-relaxed">
                 {isHindi
                   ? 'इंटरव्यू से पहले अपनी तैयारी टेस्ट करें और तुरंत स्कोर देखें।'
                   : 'Test your interview readiness with instant scoring & explanations.'}
               </p>
             </div>
-            <div className="text-[11px] font-mono text-emerald-300 font-bold mt-2.5">
+            <div className="text-[11px] font-mono text-emerald-400 font-semibold mt-2.5">
               {isHindi ? 'फ्री क्विज़ शुरू करें →' : 'Start Free Quiz →'}
             </div>
           </Link>
