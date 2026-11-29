@@ -239,7 +239,7 @@ export function InteractiveNotesStudio({
   const [selectedId, setSelectedId] = useState('tally');
   const [styleChoice, setStyleChoice] = useState('minimalist');
   const [langChoice, setLangChoice] = useState(defaultLang);
-  const [previewTab, setPreviewTab] = useState('p2'); // 'cover' | 'p2' | 'sample'
+  const [previewPage, setPreviewPage] = useState(1); // 1 to 5 (exact 5-page free PDF)
 
   const filteredSubjects = useMemo(() => {
     if (activeCategory === 'all') return SUBJECTS_22;
@@ -255,26 +255,20 @@ export function InteractiveNotesStudio({
     const list = catId === 'all' ? SUBJECTS_22 : SUBJECTS_22.filter((s) => s.category === catId);
     if (list.length > 0 && !list.some((s) => s.id === selectedId)) {
       setSelectedId(list[0].id);
-      setPreviewTab('p2');
+      setPreviewPage(1);
     }
   };
 
   const handleSelectSubject = (subId) => {
     setSelectedId(subId);
-    setPreviewTab('p2');
+    setPreviewPage(1);
   };
 
-  const langSub = langChoice === 'hi' ? '/hi' : langChoice === 'gu' ? '/gu' : '';
   const stylePrefix = styleChoice === 'minimalist' ? 'min' : 'hw';
   const styleLabel = styleChoice === 'minimalist' ? 'Minimalist' : 'Handwritten';
   const langLabel = langChoice === 'hi' ? 'Hindi' : langChoice === 'gu' ? 'Gujarati' : 'English';
 
-  const previewImgSrc =
-    previewTab === 'cover'
-      ? activeSub.cover
-      : previewTab === 'p2'
-      ? `/previews/${activeSub.folder}${langSub}/${stylePrefix}-p2.png`
-      : `/previews/${activeSub.folder}${langSub}/${stylePrefix}-${activeSub.tag2}.png`;
+  const previewImgSrc = `/previews/${activeSub.folder}/5p/${langChoice}/${stylePrefix}-p${previewPage}.jpg`;
 
   const freePdfHref = `/downloads/${activeSub.prefix}-5Page-Free-Preview-${styleLabel}-${langLabel}.pdf`;
 
@@ -514,58 +508,90 @@ export function InteractiveNotesStudio({
           <div className="flex flex-wrap items-center justify-between gap-2.5 mb-4 pb-3 border-b border-white/10">
             <div className="flex items-center gap-2">
               <span className="text-xs font-bold text-white">
-                👁️ {isHindi ? 'लाइव प्रिव्यू:' : 'Live Preview:'}
+                👁️ {isHindi ? '5-पेज लाइव प्रिव्यू:' : '5-Page Live Preview:'}
               </span>
               <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">
                 {styleLabel} · {langLabel}
               </span>
             </div>
 
-            {/* Page Switcher Pills */}
+            {/* 5-Page Switcher Pills + Prev/Next */}
             <div className="flex flex-wrap items-center gap-1.5">
-              {[
-                { id: 'cover', label: isHindi ? '1. कवर पेज' : '1. Cover (P1)' },
-                { id: 'p2', label: isHindi ? '2. इंडेक्स (P2)' : '2. Core Index (P2)' },
-                { id: 'sample', label: isHindi ? '3. सैंपल पेज' : `3. ${activeSub.label2.split('·')[0].trim()}` },
-              ].map((t) => (
+              <button
+                type="button"
+                onClick={() => setPreviewPage((p) => Math.max(1, p - 1))}
+                disabled={previewPage === 1}
+                className={`w-7 h-7 rounded-lg border text-xs font-bold flex items-center justify-center transition-all ${
+                  previewPage === 1
+                    ? 'border-white/5 text-white/25 cursor-not-allowed'
+                    : 'border-white/15 text-white bg-white/[0.06] hover:bg-white/[0.15] cursor-pointer'
+                }`}
+                aria-label="Previous preview page"
+              >
+                ‹
+              </button>
+              {[1, 2, 3, 4, 5].map((pg) => (
                 <button
-                  key={t.id}
+                  key={pg}
                   type="button"
-                  onClick={() => setPreviewTab(t.id)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                    previewTab === t.id
-                      ? 'bg-amber-400 text-black font-bold'
+                  onClick={() => setPreviewPage(pg)}
+                  className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                    previewPage === pg
+                      ? pg === 5
+                        ? 'bg-emerald-400 text-black font-bold'
+                        : 'bg-amber-400 text-black font-bold'
                       : 'bg-white/[0.05] text-zinc-300 hover:bg-white/[0.1]'
                   }`}
                 >
-                  {t.label}
+                  {pg === 1 ? (isHindi ? 'P1 · कवर' : 'P1 · Cover') : pg === 5 ? (isHindi ? 'P5 · ऑफर' : 'P5 · Upgrade') : `P${pg}`}
                 </button>
               ))}
+              <button
+                type="button"
+                onClick={() => setPreviewPage((p) => Math.min(5, p + 1))}
+                disabled={previewPage === 5}
+                className={`w-7 h-7 rounded-lg border text-xs font-bold flex items-center justify-center transition-all ${
+                  previewPage === 5
+                    ? 'border-white/5 text-white/25 cursor-not-allowed'
+                    : 'border-white/15 text-white bg-white/[0.06] hover:bg-white/[0.15] cursor-pointer'
+                }`}
+                aria-label="Next preview page"
+              >
+                ›
+              </button>
             </div>
           </div>
 
           {/* Preview Canvas */}
-          <div className="relative flex-1 flex items-center justify-center rounded-2xl bg-black/50 border border-white/[0.08] p-3 sm:p-4 min-h-[360px] sm:min-h-[460px]">
+          <div className="relative flex-1 flex items-center justify-center rounded-2xl bg-black/50 border border-white/[0.08] p-3 sm:p-4 min-h-[360px] sm:min-h-[480px]">
             <img
               key={previewImgSrc}
               src={previewImgSrc}
-              alt={`${activeSub.title} ${styleLabel} ${langLabel} ${previewTab}`}
-              className="w-full h-auto max-h-[480px] object-contain mx-auto rounded-xl shadow-2xl"
+              alt={`${activeSub.title} ${styleLabel} ${langLabel} Page ${previewPage} of 5`}
+              className="w-full h-auto max-h-[500px] object-contain mx-auto rounded-xl shadow-2xl"
             />
           </div>
 
           {/* Preview Footer Caption */}
           <div className="flex flex-wrap items-center justify-between gap-2 mt-3.5 pt-3 border-t border-white/10 text-[11px] font-mono text-zinc-400">
             <span>
-              {previewTab === 'cover'
-                ? `${activeSub.title} — Official 22-Page Cover`
-                : previewTab === 'p2'
-                ? `${activeSub.title} — Page 2 Core Syllabus (${styleLabel} · ${langLabel})`
-                : `${activeSub.title} — ${activeSub.label2} (${styleLabel} · ${langLabel})`}
+              {isHindi
+                ? `पेज ${previewPage} / 5 · यही 5 पेजेस फ्री PDF डाउनलोड में मिलेंगे`
+                : `Page ${previewPage} of 5 · Matches the Free 5-Page PDF Download 1:1`}
             </span>
-            <span className="text-emerald-400 font-semibold">
-              {isHindi ? 'प्रिंट-रेडी A4 · कोई वॉटरमार्क नहीं' : 'Print-Ready A4 · Zero Ads in 22P'}
-            </span>
+            {previewPage === 5 ? (
+              <button
+                type="button"
+                onClick={() => onBuy22(activeSub, styleChoice, langChoice)}
+                className="text-emerald-300 hover:text-emerald-200 font-bold underline underline-offset-4 cursor-pointer"
+              >
+                {isHindi ? 'फुल 22 पेजेस अनलॉक करें (₹22) →' : 'Unlock Pages 6–22 Now (₹22) →'}
+              </button>
+            ) : (
+              <span className="text-emerald-400 font-semibold">
+                {isHindi ? 'प्रिंट-रेडी A4 · बिना एड्स 22P' : 'Print-Ready A4 · Clean 22P Full PDF'}
+              </span>
+            )}
           </div>
         </div>
       </div>
