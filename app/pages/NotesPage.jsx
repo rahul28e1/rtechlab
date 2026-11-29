@@ -1422,10 +1422,10 @@ export default function NotesPage() {
           <div id="store-49" className="mb-6 scroll-mt-20 animate-fadeIn">
           <div className="text-center max-w-2xl mx-auto mb-6">
             <h2 className="text-xl sm:text-3xl font-black text-white tracking-tight mb-1.5">
-              📘 Master Handbooks (@ ₹49 · 44–113 Pages) &amp; Career Suites (@ ₹149)
+              Master Handbooks &amp; Career Suites
             </h2>
             <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed mx-auto max-w-lg">
-              Comprehensive theory &amp; architectures. Tap any track below to preview real sample pages.
+              Deep-dive architecture guides from ₹49 &amp; complete job-ready bundles at ₹149.
             </p>
 
             {/* Quick-Jump Navigation & Interactive Subject Switcher */}
