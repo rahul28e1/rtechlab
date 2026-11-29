@@ -515,45 +515,32 @@ export function InteractiveNotesStudio({
               </span>
             </div>
 
-            {/* 5-Page Switcher Pills + Prev/Next */}
-            <div className="flex flex-wrap items-center gap-1.5">
+            {/* Minimal ‹ 1 / 5 › Preview Controls */}
+            <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => setPreviewPage((p) => Math.max(1, p - 1))}
                 disabled={previewPage === 1}
-                className={`w-7 h-7 rounded-lg border text-xs font-bold flex items-center justify-center transition-all ${
+                className={`w-8 h-8 rounded-full border text-sm font-bold flex items-center justify-center transition-all ${
                   previewPage === 1
                     ? 'border-white/5 text-white/25 cursor-not-allowed'
-                    : 'border-white/15 text-white bg-white/[0.06] hover:bg-white/[0.15] cursor-pointer'
+                    : 'border-white/20 text-white bg-white/[0.06] hover:bg-white/[0.15] cursor-pointer active:scale-95'
                 }`}
                 aria-label="Previous preview page"
               >
                 ‹
               </button>
-              {[1, 2, 3, 4, 5].map((pg) => (
-                <button
-                  key={pg}
-                  type="button"
-                  onClick={() => setPreviewPage(pg)}
-                  className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                    previewPage === pg
-                      ? pg === 5
-                        ? 'bg-emerald-400 text-black font-bold'
-                        : 'bg-amber-400 text-black font-bold'
-                      : 'bg-white/[0.05] text-zinc-300 hover:bg-white/[0.1]'
-                  }`}
-                >
-                  {pg === 1 ? (isHindi ? 'P1 · कवर' : 'P1 · Cover') : pg === 5 ? (isHindi ? 'P5 · ऑफर' : 'P5 · Upgrade') : `P${pg}`}
-                </button>
-              ))}
+              <span className="text-xs font-mono text-zinc-300 min-w-[44px] text-center">
+                <strong className="text-white">{previewPage}</strong> / 5
+              </span>
               <button
                 type="button"
                 onClick={() => setPreviewPage((p) => Math.min(5, p + 1))}
                 disabled={previewPage === 5}
-                className={`w-7 h-7 rounded-lg border text-xs font-bold flex items-center justify-center transition-all ${
+                className={`w-8 h-8 rounded-full border text-sm font-bold flex items-center justify-center transition-all ${
                   previewPage === 5
                     ? 'border-white/5 text-white/25 cursor-not-allowed'
-                    : 'border-white/15 text-white bg-white/[0.06] hover:bg-white/[0.15] cursor-pointer'
+                    : 'border-white/20 text-white bg-white/[0.06] hover:bg-white/[0.15] cursor-pointer active:scale-95'
                 }`}
                 aria-label="Next preview page"
               >
