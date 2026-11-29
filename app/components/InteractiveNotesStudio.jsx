@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { TOOLS } from '../../src/data/toolCatalog';
 
@@ -240,6 +240,8 @@ export function InteractiveNotesStudio({
   const [styleChoice, setStyleChoice] = useState('minimalist');
   const [langChoice, setLangChoice] = useState(defaultLang);
   const [previewPage, setPreviewPage] = useState(1); // 1 to 5 (exact 5-page free PDF)
+  const [slideDir, setSlideDir] = useState('next'); // 'next' | 'prev' for Apple slide effect
+  const stripRef = useRef(null);
 
   const filteredSubjects = useMemo(() => {
     if (activeCategory === 'all') return SUBJECTS_22;
@@ -254,14 +256,36 @@ export function InteractiveNotesStudio({
     setActiveCategory(catId);
     const list = catId === 'all' ? SUBJECTS_22 : SUBJECTS_22.filter((s) => s.category === catId);
     if (list.length > 0 && !list.some((s) => s.id === selectedId)) {
+      setSlideDir('next');
       setSelectedId(list[0].id);
       setPreviewPage(1);
     }
   };
 
-  const handleSelectSubject = (subId) => {
+  const handleSelectSubject = (subId, idx) => {
+    const oldIdx = filteredSubjects.findIndex((s) => s.id === selectedId);
+    if (typeof idx === 'number' && oldIdx !== -1) {
+      setSlideDir(idx >= oldIdx ? 'next' : 'prev');
+    }
     setSelectedId(subId);
     setPreviewPage(1);
+    if (stripRef.current && typeof idx === 'number') {
+      const btn = stripRef.current.children[idx];
+      if (btn) btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+  };
+
+  const scrollStripBy = (delta) => {
+    if (stripRef.current) {
+      stripRef.current.scrollBy({ left: delta, behavior: 'smooth' });
+    }
+  };
+
+  const changePreviewPage = (nextPg) => {
+    const clamped = Math.max(1, Math.min(5, nextPg));
+    if (clamped === previewPage) return;
+    setSlideDir(clamped > previewPage ? 'next' : 'prev');
+    setPreviewPage(clamped);
   };
 
   const stylePrefix = styleChoice === 'minimalist' ? 'min' : 'hw';
@@ -295,8 +319,8 @@ export function InteractiveNotesStudio({
           </button>
         </div>
 
-        {/* Centered Single-Row Segmented Category Bar */}
-        <div className="inline-flex flex-wrap items-center justify-center gap-1.5 p-1.5 rounded-2xl bg-white/[0.03] border border-white/10">
+        {/* Centered Single-Row Segmented Category Bar (Apple Frosted Glass) */}
+        <div className="inline-flex flex-wrap items-center justify-center gap-1.5 p-1.5 rounded-2xl apple-glass">
           {CATEGORIES_META.map((cat) => {
             const active = activeCategory === cat.id;
             return (
@@ -304,9 +328,9 @@ export function InteractiveNotesStudio({
                 key={cat.id}
                 type="button"
                 onClick={() => handleSelectCategory(cat.id)}
-                className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
+                className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
                   active
-                    ? 'bg-white text-black shadow-md'
+                    ? 'bg-white text-black shadow-md scale-[1.01]'
                     : 'text-zinc-400 hover:bg-white/[0.06] hover:text-white'
                 }`}
               >
@@ -318,43 +342,72 @@ export function InteractiveNotesStudio({
         </div>
       </div>
 
-      {/* Subject Selector Strip */}
-      <div className="flex items-center gap-2.5 overflow-x-auto pb-3 mb-5 scrollbar-none">
-        {filteredSubjects.map((sub) => {
-          const isSelected = activeSub.id === sub.id;
-          return (
+      {/* Apple-Style Frosted Subject Slide Carousel with Transparent Edge Fades & Nav Arrows */}
+      <div className="relative group mb-6">
+        {filteredSubjects.length > 3 && (
+          <>
             <button
-              key={sub.id}
               type="button"
-              onClick={() => handleSelectSubject(sub.id)}
-              className={`shrink-0 flex items-center gap-3 px-3.5 py-2.5 rounded-2xl border transition-all cursor-pointer text-left ${
-                isSelected
-                  ? 'bg-white/[0.09] border-white/40 shadow-lg'
-                  : 'bg-white/[0.02] border-white/[0.08] hover:border-white/20 hover:bg-white/[0.05]'
-              }`}
+              onClick={() => scrollStripBy(-320)}
+              aria-label="Slide subjects left"
+              className="hidden md:flex items-center justify-center w-9 h-9 rounded-full apple-glass text-white/80 hover:text-white hover:bg-white/[0.12] transition-all cursor-pointer active:scale-95 absolute -left-3 top-1/2 -translate-y-1/2 z-20"
             >
-              <img
-                src={sub.cover}
-                alt={sub.title}
-                className="w-9 h-12 rounded-lg object-cover border border-white/15 shrink-0"
-              />
-              <div>
-                <div className={`text-xs sm:text-sm font-semibold leading-tight ${isSelected ? 'text-white' : 'text-zinc-300'}`}>
-                  {isHindi ? sub.titleHi : sub.title}
-                </div>
-                <div className="text-[10px] font-mono text-zinc-400 mt-0.5">
-                  ₹22 · 22 Pages · EN/HI/GU
-                </div>
-              </div>
+              ‹
             </button>
-          );
-        })}
+            <button
+              type="button"
+              onClick={() => scrollStripBy(320)}
+              aria-label="Slide subjects right"
+              className="hidden md:flex items-center justify-center w-9 h-9 rounded-full apple-glass text-white/80 hover:text-white hover:bg-white/[0.12] transition-all cursor-pointer active:scale-95 absolute -right-3 top-1/2 -translate-y-1/2 z-20"
+            >
+              ›
+            </button>
+          </>
+        )}
+
+        <div
+          ref={stripRef}
+          className="flex items-center gap-3 overflow-x-auto py-1 px-4 sm:px-6 scrollbar-none scroll-smooth snap-x snap-mandatory apple-strip-mask"
+        >
+          {filteredSubjects.map((sub, idx) => {
+            const isSelected = activeSub.id === sub.id;
+            return (
+              <button
+                key={sub.id}
+                type="button"
+                onClick={() => handleSelectSubject(sub.id, idx)}
+                className={`shrink-0 snap-center flex items-center gap-3 px-4 py-2.5 rounded-2xl transition-all duration-300 cursor-pointer text-left backdrop-blur-xl ${
+                  isSelected
+                    ? 'bg-white/[0.11] border border-white/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_12px_30px_rgba(0,0,0,0.45)] -translate-y-0.5'
+                    : 'apple-glass-card hover:bg-white/[0.06] hover:border-white/20 hover:-translate-y-0.5'
+                }`}
+              >
+                <img
+                  src={sub.cover}
+                  alt={sub.title}
+                  className="w-9 h-12 rounded-lg object-cover border border-white/15 shrink-0"
+                />
+                <div>
+                  <div className={`text-xs sm:text-sm font-semibold leading-tight whitespace-nowrap ${isSelected ? 'text-white' : 'text-zinc-300'}`}>
+                    {isHindi ? sub.titleHi : sub.title}
+                  </div>
+                  <div className="text-[10px] font-mono text-zinc-400 mt-0.5 whitespace-nowrap">
+                    ₹22 · 22 Pages · EN/HI/GU
+                  </div>
+                </div>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* SPLIT WORKSPACE: LEFT = Notes Details & Checkout | RIGHT = Live 5-Page Preview */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         {/* LEFT PANEL: Selected Note Details, Style/Language & Checkout */}
-        <div className="lg:col-span-5 rounded-3xl bg-[#111216] border border-white/[0.1] p-6 sm:p-7 flex flex-col justify-between shadow-2xl">
+        <div
+          key={`left-${activeSub.id}`}
+          className="lg:col-span-5 rounded-3xl apple-glass p-6 sm:p-7 flex flex-col justify-between animate-apple-swap"
+        >
           <div>
             {/* RTechLab Official Header */}
             <div className="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-white/[0.08]">
@@ -503,7 +556,7 @@ export function InteractiveNotesStudio({
         </div>
 
         {/* RIGHT PANEL: Always-Open Live 5-Page Preview Studio */}
-        <div className="lg:col-span-7 rounded-3xl bg-[#0b0d12] border border-white/[0.1] p-5 sm:p-6 flex flex-col justify-between shadow-2xl">
+        <div className="lg:col-span-7 rounded-3xl apple-glass p-5 sm:p-6 flex flex-col justify-between">
           {/* Top Preview Controls */}
           <div className="flex flex-wrap items-center justify-between gap-2.5 mb-4 pb-3 border-b border-white/[0.08]">
             <div className="flex items-center gap-2">
@@ -519,12 +572,12 @@ export function InteractiveNotesStudio({
             <div className="flex items-center gap-2">
               <button
                 type="button"
-                onClick={() => setPreviewPage((p) => Math.max(1, p - 1))}
+                onClick={() => changePreviewPage(previewPage - 1)}
                 disabled={previewPage === 1}
                 className={`w-8 h-8 rounded-full border text-sm font-bold flex items-center justify-center transition-all ${
                   previewPage === 1
                     ? 'border-white/5 text-white/25 cursor-not-allowed'
-                    : 'border-white/15 text-white bg-white/[0.05] hover:bg-white/[0.12] cursor-pointer active:scale-95'
+                    : 'border-white/15 text-white bg-white/[0.05] hover:bg-white/[0.14] cursor-pointer active:scale-95'
                 }`}
                 aria-label="Previous preview page"
               >
@@ -535,12 +588,12 @@ export function InteractiveNotesStudio({
               </span>
               <button
                 type="button"
-                onClick={() => setPreviewPage((p) => Math.min(5, p + 1))}
+                onClick={() => changePreviewPage(previewPage + 1)}
                 disabled={previewPage === 5}
                 className={`w-8 h-8 rounded-full border text-sm font-bold flex items-center justify-center transition-all ${
                   previewPage === 5
                     ? 'border-white/5 text-white/25 cursor-not-allowed'
-                    : 'border-white/15 text-white bg-white/[0.05] hover:bg-white/[0.12] cursor-pointer active:scale-95'
+                    : 'border-white/15 text-white bg-white/[0.05] hover:bg-white/[0.14] cursor-pointer active:scale-95'
                 }`}
                 aria-label="Next preview page"
               >
@@ -549,13 +602,15 @@ export function InteractiveNotesStudio({
             </div>
           </div>
 
-          {/* Preview Canvas */}
-          <div className="relative flex-1 flex items-center justify-center rounded-2xl bg-black/40 border border-white/[0.06] p-3 sm:p-4 min-h-[360px] sm:min-h-[480px]">
+          {/* Preview Canvas with Smooth Apple Slide Transition */}
+          <div className="relative flex-1 flex items-center justify-center rounded-2xl bg-black/30 backdrop-blur-md border border-white/[0.06] p-3 sm:p-4 min-h-[360px] sm:min-h-[480px] overflow-hidden">
             <img
-              key={previewImgSrc}
+              key={`${previewImgSrc}-${slideDir}`}
               src={previewImgSrc}
               alt={`${activeSub.title} ${styleLabel} ${langLabel} Page ${previewPage} of 5`}
-              className="w-full h-auto max-h-[500px] object-contain mx-auto rounded-xl shadow-2xl"
+              className={`w-full h-auto max-h-[500px] object-contain mx-auto rounded-xl shadow-2xl ${
+                slideDir === 'prev' ? 'animate-apple-slide-prev' : 'animate-apple-slide-next'
+              }`}
             />
           </div>
 
@@ -583,8 +638,11 @@ export function InteractiveNotesStudio({
         </div>
       </div>
 
-      {/* BOTTOM STRIP: Topic-Related Free RTechLab Tools & Quiz */}
-      <div className="mt-6 rounded-3xl bg-white/[0.02] border border-white/[0.08] p-5 sm:p-6">
+      {/* BOTTOM STRIP: Topic-Related Free RTechLab Tools & Quiz (Apple Frosted Glass) */}
+      <div
+        key={`tools-${activeSub.id}`}
+        className="mt-6 rounded-3xl apple-glass p-5 sm:p-6 animate-apple-swap"
+      >
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
           <div>
             <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-400 font-semibold">
@@ -609,7 +667,7 @@ export function InteractiveNotesStudio({
             <Link
               key={tool.slug}
               to={isHindi ? `/hi/tools/${tool.slug}` : `/tools/${tool.slug}`}
-              className="group p-4 rounded-2xl bg-[#111216] hover:bg-white/[0.05] border border-white/[0.08] hover:border-white/25 transition-all flex flex-col justify-between"
+              className="group p-4 rounded-2xl apple-glass-card hover:bg-white/[0.06] hover:border-white/25 hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-1.5">
@@ -638,7 +696,7 @@ export function InteractiveNotesStudio({
           {/* Matching Free Quiz Card */}
           <Link
             to={isHindi ? `/hi${activeSub.quizTo}` : activeSub.quizTo}
-            className="group p-4 rounded-2xl bg-[#111216] hover:bg-white/[0.05] border border-white/[0.08] hover:border-emerald-400/40 transition-all flex flex-col justify-between"
+            className="group p-4 rounded-2xl apple-glass-card hover:bg-white/[0.06] hover:border-emerald-400/40 hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between"
           >
             <div>
               <div className="flex items-center justify-between gap-2 mb-1.5">
