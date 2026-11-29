@@ -69,6 +69,19 @@ const SUBJECT_CATALOG = {
   },
 };
 
+const CHEATSHEET_22P_PREFIX = {
+  tally: 'Tally-Prime',
+  'office-365': 'Office-365',
+  office365: 'Office-365',
+  linux: 'Linux-Shell-Mastery',
+  hacking: 'Ethical-Hacking-Security',
+  'ethical-hacking': 'Ethical-Hacking-Security',
+  ccna: 'Cisco-CCNA-200-301',
+  ai: 'AI-Prompt-Engineering',
+  python: 'Python-Programming-Automation',
+  git: 'Git-GitHub-Mastery',
+};
+
 /**
  * Dispatches the official tax invoice & direct download links email to the student
  */
@@ -83,14 +96,25 @@ async function dispatchInvoiceEmail({
   plan,
   price,
   language,
+  style,
 }) {
   const subjectInfo = SUBJECT_CATALOG[subject] || SUBJECT_CATALOG.fundamentals;
   const resolvedSubjectTitle = subjectTitle || subjectInfo.title;
   const languageLabel = language === 'gu' ? 'ગુજરાતી' : (language === 'hi' ? 'हिंदी' : 'English');
+  const isCheatSheetPlan = plan === 'cheatsheet';
+  const resolvedStyle =
+    String(style || '').toLowerCase() === 'handwritten' || String(resolvedSubjectTitle).toLowerCase().includes('handwritten')
+      ? 'Handwritten'
+      : 'Minimalist';
+  const resolvedLangName = language === 'gu' ? 'Gujarati' : (language === 'hi' ? 'Hindi' : 'English');
+  const prefix22 = CHEATSHEET_22P_PREFIX[String(subject || '').toLowerCase()];
 
-  const coreDownloadUrl = language === 'gu'
-    ? (subjectInfo.coreGu || subjectInfo.coreHi)
-    : (language === 'hi' ? subjectInfo.coreHi : subjectInfo.coreEn);
+  const coreDownloadUrl = isCheatSheetPlan && prefix22
+    ? `${BASE_URL}/downloads/${prefix22}-22Page-${resolvedStyle}-${resolvedLangName}.pdf`
+    : (language === 'gu'
+        ? (subjectInfo.coreGu || subjectInfo.coreHi)
+        : (language === 'hi' ? subjectInfo.coreHi : subjectInfo.coreEn));
+  const displayPages = isCheatSheetPlan ? `22 Pages · ${resolvedStyle}` : subjectInfo.pages;
   const bundleZipUrl = subjectInfo.bundleZip;
 
   const formattedDate = new Date().toLocaleString('en-IN', {
@@ -136,7 +160,7 @@ async function dispatchInvoiceEmail({
         ` : `
           <div style="margin: 14px 0;">
             <a href="${coreDownloadUrl}" download style="display: block; background: #10b981; color: #000000; font-weight: 900; font-size: 15px; padding: 14px 20px; border-radius: 8px; text-decoration: none; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);">
-              ⚡ DOWNLOAD MASTER PDF (${languageLabel} Edition - ${subjectInfo.pages})
+              ⚡ DOWNLOAD MASTER PDF (${languageLabel} Edition - ${displayPages})
             </a>
           </div>
         `}
@@ -342,9 +366,10 @@ async function processWebhookLogic(rawBody, signature) {
     const studentPhone = notes.studentPhone || payment.notes?.studentPhone || payment.contact;
     const subject = notes.subject || payment.notes?.subject || 'fundamentals';
     const subjectTitle = notes.subjectTitle || payment.notes?.subjectTitle;
-    const plan = notes.plan || payment.notes?.plan || (payment.amount === 14900 ? 'bundle' : 'single');
-    const price = plan === 'bundle' ? 149 : 49;
+    const plan = notes.plan || payment.notes?.plan || (payment.amount === 14900 ? 'bundle' : (payment.amount === 2200 ? 'cheatsheet' : 'single'));
+    const price = plan === 'bundle' ? 149 : (plan === 'cheatsheet' ? 22 : 49);
     const language = notes.language || payment.notes?.language || 'en';
+    const style = notes.style || payment.notes?.style || 'minimalist';
 
     let emailStatus = 'No student email attached';
     if (studentEmail) {
@@ -359,6 +384,7 @@ async function processWebhookLogic(rawBody, signature) {
         plan,
         price,
         language,
+        style,
       });
     }
 
