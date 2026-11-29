@@ -94,7 +94,7 @@ const SUBJECTS_HI = [
     bundleZip: '/downloads/Office-365-Career-Accelerator-Bundle.zip',
     bundleZipSize: '68.3 MB',
     bundleItems: [
-      { name: '🎁 फ्री बोनस: ऑफिस 365 क्विक डेस्क चीट शीट (EN/HI/GU + 150 शॉर्टकट्स)', pages: '8 पेजेस × 3 भाषाएँ', file: 'Office-365-Quick-Desk-Reference-Cheat-Sheet-Hindi.pdf', badge: '₹22 FREE BONUS' },
+      { name: '🎁 फ्री बोनस: ऑफिस 365 22-पेज कम्प्लीट डेस्क एडिशन (EN/HI/GU)', pages: '22 पेजेस × 3 भाषाएँ', file: 'Office-365-22Page-Minimalist-Hindi.pdf', badge: '₹22 FREE BONUS' },
       { name: 'ऑफिस 365 एंटरप्राइज मास्टर गाइड (हिंदी)', pages: '113 पेजेस', file: 'Office-365-Hindi-Edition-1.pdf', badge: 'मुख्य हिंदी गाइड' },
       { name: 'ऑफिस 365 एंटरप्राइज मास्टर गाइड (अंग्रेज़ी)', pages: '113 पेजेस', file: 'Office-365-English-Edition-1.pdf', badge: 'English Edition' },
       { name: 'ऑफिस 365 एंटरप्राइज मास्टर गाइड (ગુજરાતી)', pages: '113 पेजेस', file: 'Office-365-Gujarati-Edition-1.pdf', badge: 'ગુજરાતી આવૃત્તિ' },
@@ -224,13 +224,50 @@ const SUBJECTS_HI = [
   },
 ];
 
+const DUAL_22P_CONFIG_HI = {
+  tally: { title: 'Tally Prime 2027', folder: 'tally22', tag2: 'p11', label2: 'सैंपल पेज 11 · GST इनवॉइस व E-Way बिल', prefix: 'Tally-Prime' },
+  'office-365': { title: 'Microsoft Office 365', folder: 'o365_22', tag2: 'p10', label2: 'सैंपल पेज 10 · Dynamic Arrays (FILTER/SORT)', prefix: 'Office-365' },
+  linux: { title: 'Linux & Shell Mastery', folder: 'linux_22', tag2: 'p10', label2: 'सैंपल पेज 10 · awk, sed, cut व Pipes', prefix: 'Linux-Shell-Mastery' },
+  hacking: { title: 'Ethical Hacking & Security', folder: 'hacking_22', tag2: 'p10', label2: 'सैंपल पेज 10 · SQL Injection व सुरक्षा', prefix: 'Ethical-Hacking-Security' },
+  ccna: { title: 'Cisco CCNA 200-301', folder: 'ccna_22', tag2: 'p6', label2: 'सैंपल पेज 6 · CIDR सबनेटिंग टेबल', prefix: 'Cisco-CCNA-200-301' },
+  ai: { title: 'AI Prompt Engineering', folder: 'ai_22', tag2: 'p10', label2: 'सैंपल पेज 10 · Excel व SQL AI प्रॉम्प्ट्स', prefix: 'AI-Prompt-Engineering' },
+  python: { title: 'Python & Automation', folder: 'python_22', tag2: 'p10', label2: 'सैंपल पेज 10 · Standard Library टूल्स', prefix: 'Python-Programming-Automation' },
+  git: { title: 'Git & GitHub Mastery', folder: 'git_22', tag2: 'p10', label2: 'सैंपल पेज 10 · Merge Conflicts समाधान', prefix: 'Git-GitHub-Mastery' },
+};
+
 export function NotesHiPage() {
   const [selectedSubject, setSelectedSubject] = useState(SUBJECTS_HI[0]);
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
   const [activeStoreTab, setActiveStoreTab] = useState('22'); // '22' | '49' | 'all'
   const [coverPreview, setCoverPreview] = useState(null);
   const [showReelModal, setShowReelModal] = useState(false);
+  const [dualStyleModal, setDualStyleModal] = useState(false);
+  const [selectedNoteStyle, setSelectedNoteStyle] = useState('minimalist');
+  const [selectedNoteLang, setSelectedNoteLang] = useState('hi');
   const carouselRef = useRef(null);
+  const [activeSlide22Index, setActiveSlide22Index] = useState(0);
+  const carousel22Ref = useRef(null);
+
+  const scrollToSlide22 = (index) => {
+    setActiveSlide22Index(index);
+    if (carousel22Ref.current) {
+      const card = carousel22Ref.current.children[index];
+      if (card) {
+        card.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+    }
+  };
+
+  const handleCarousel22Scroll = (e) => {
+    const el = e.currentTarget;
+    if (!el || !el.children || el.children.length === 0) return;
+    const cardWidth = el.children[0].offsetWidth || 300;
+    const scrollLeft = el.scrollLeft;
+    const newIndex = Math.min(7, Math.max(0, Math.round(scrollLeft / (cardWidth + 16))));
+    if (newIndex !== activeSlide22Index) {
+      setActiveSlide22Index(newIndex);
+    }
+  };
   const [isUpsellOpen, setIsUpsellOpen] = useState(false);
   const [modalSelectedPlan, setModalSelectedPlan] = useState('bundle');
 
@@ -352,11 +389,6 @@ export function NotesHiPage() {
         {(activeStoreTab === '22' || activeStoreTab === 'all') && (
           <div id="store-22" className="mb-12 scroll-mt-20">
             <div className="text-center mb-6 flex flex-wrap items-center justify-center gap-2.5">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.04] backdrop-blur-xl border border-white/[0.1] text-xs font-mono text-zinc-300">
-                <span>⚡ 8-पेज डेस्क चीट शीट्स</span>
-                <span className="w-1 h-1 rounded-full bg-amber-400" />
-                <span className="text-amber-300 font-bold">केवल ₹22</span>
-              </div>
               <button
                 type="button"
                 onClick={() => setShowReelModal(true)}
@@ -366,40 +398,88 @@ export function NotesHiPage() {
               </button>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 max-w-7xl mx-auto">
+            {/* Mobile Swipe Navigation & Counter for ₹22 Store (md:hidden) */}
+            <div className="flex items-center justify-between px-1 mb-3.5 md:hidden">
+              <div className="flex items-center gap-2">
+                <span className="text-[11px] font-mono text-[#86868B]">
+                  नोट्स <strong className="text-amber-400 font-bold">{activeSlide22Index + 1}</strong> / 8
+                </span>
+                <span className="text-[10px] font-mono text-amber-300/90 bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/20">
+                  👈 स्वाइप करें 👉
+                </span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => scrollToSlide22(Math.max(0, activeSlide22Index - 1))}
+                  disabled={activeSlide22Index === 0}
+                  className={`w-7 h-7 rounded-lg border text-xs flex items-center justify-center transition-all ${
+                    activeSlide22Index === 0 ? 'border-white/5 text-white/20' : 'border-white/15 text-white bg-white/[0.06] active:scale-95'
+                  }`}
+                  aria-label="पिछला ₹22 नोट"
+                >
+                  ‹
+                </button>
+                <div className="flex items-center gap-1 px-1">
+                  {Array.from({ length: 8 }).map((_, i) => (
+                    <button
+                      key={i}
+                      type="button"
+                      onClick={() => scrollToSlide22(i)}
+                      className={`h-1.5 rounded-full transition-all ${activeSlide22Index === i ? 'w-4 bg-amber-400' : 'w-1.5 bg-white/20'}`}
+                      aria-label={`₹22 नोट ${i + 1}`}
+                    />
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => scrollToSlide22(Math.min(7, activeSlide22Index + 1))}
+                  disabled={activeSlide22Index === 7}
+                  className={`w-7 h-7 rounded-lg border text-xs flex items-center justify-center transition-all ${
+                    activeSlide22Index === 7 ? 'border-white/5 text-white/20' : 'border-white/15 text-white bg-white/[0.06] active:scale-95'
+                  }`}
+                  aria-label="अगला ₹22 नोट"
+                >
+                  ›
+                </button>
+              </div>
+            </div>
+
+            <div
+              ref={carousel22Ref}
+              onScroll={handleCarousel22Scroll}
+              className="flex md:grid md:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5 max-w-7xl mx-auto overflow-x-auto md:overflow-x-visible snap-x snap-mandatory md:snap-none scrollbar-none pb-4 md:pb-0 px-2 sm:px-0 -mx-3 sm:mx-0 touch-auto [&>div]:shrink-0 [&>div]:w-[86vw] sm:[&>div]:w-[360px] md:[&>div]:w-auto [&>div]:snap-center md:[&>div]:snap-align-none"
+              style={{ WebkitOverflowScrolling: 'touch' }}
+            >
               {/* HINDI CARD 1: Tally Prime 2027 */}
               <div className="p-6 sm:p-8 rounded-3xl bg-white/[0.03] backdrop-blur-2xl border border-white/[0.1] hover:border-white/[0.22] transition-all shadow-2xl text-center flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-center gap-2 flex-wrap mb-3">
                     <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-white/[0.06] text-zinc-200 font-semibold border border-white/10">
-                      8-पेज प्रिंटेबल डेस्क शीट · ऑफिस व GST रेडी
+                      22-पेज कम्प्लीट एडिशन · ₹1/पेज
                     </span>
-                    <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-white/[0.04] text-zinc-400 border border-white/5">
-                      हिंदी · English · ગુજરાતી
+                    <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-400/20 font-semibold">
+                      2 स्टाइल्स: मिनिमलिस्ट + हैंडरिटन
                     </span>
                     <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-amber-400/10 text-amber-300 border border-amber-400/20">
                       बेस्टसेलर #1
                     </span>
                   </div>
                   <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight mb-3 text-center">
-                    Tally Prime 2027 क्विक डेस्क रेफरेंस
+                    Tally Prime 2027 — 22-पेज डेस्क रेफरेंस
                   </h3>
                   <ul className="text-left text-xs sm:text-sm text-zinc-300 max-w-xs mx-auto space-y-1.5 mb-4">
-                    <li className="flex items-start gap-2"><span className="text-amber-400 font-bold">✓</span><span><strong className="text-white">सभी 28 ग्रुप्स, 24 वाउचर्स</strong> व 35 हॉटकीज़</span></li>
-                    <li className="flex items-start gap-2"><span className="text-amber-400 font-bold">✓</span><span><strong className="text-white">आधुनिक GST (0%/5%/18%)</strong> व TDS मैट्रिक्स</span></li>
-                    <li className="flex items-start gap-2"><span className="text-amber-400 font-bold">✓</span><span><strong className="text-white">Cheque BRS</strong> व 3 गोल्डन रूल्स</span></li>
+                    <li className="flex items-start gap-2"><span className="text-amber-400 font-bold">✓</span><span><strong className="text-white">पूरा 22-पेज इंडेक्स, 28 ग्रुप्स</strong> व 24 वाउचर्स</span></li>
+                    <li className="flex items-start gap-2"><span className="text-amber-400 font-bold">✓</span><span><strong className="text-white">GST इनवॉइस, Cheque BRS</strong> व TDS 26Q</span></li>
+                    <li className="flex items-start gap-2"><span className="text-amber-400 font-bold">✓</span><span><strong className="text-white">5-पेज फ्री प्रीव्यू</strong> · दोनों स्टाइल्स शामिल</span></li>
                   </ul>
-                  <div className="mb-5 text-center">
+                  <div className="mb-5 flex flex-wrap items-center justify-center gap-2">
                     <button
                       type="button"
-                      onClick={() => setCoverPreview({
-                        title: 'Tally Prime 2027 — क्विक डेस्क चीट शीट',
-                        image: '/images/covers/tally-22-cover.jpg',
-                        subtitle: '8-पेज प्रिंटेबल डेस्क शीट · EN / HI / GU',
-                      })}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.12] border border-white/15 text-xs font-semibold text-amber-300 hover:text-amber-200 transition-all cursor-pointer"
+                      onClick={() => setDualStyleModal(true)}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/35 text-xs font-semibold text-cyan-300 transition-all cursor-pointer"
                     >
-                      <span>👁️ कवर पेज प्रिव्यू देखें →</span>
+                      <span>👁️ दोनों स्टाइल प्रिव्यू देखें (5-पेज फ्री) →</span>
                     </button>
                   </div>
                 </div>
@@ -409,19 +489,19 @@ export function NotesHiPage() {
                     <span className="text-3xl sm:text-4xl font-black text-white">₹22</span>
                     <span className="text-sm font-mono text-zinc-500 line-through">₹99</span>
                     <span className="text-[10px] font-mono text-emerald-400 font-bold bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
-                      78% छूट
+                      ₹1 / पेज
                     </span>
                   </div>
-                  <a
-                    href="/downloads/Tally-Prime-Quick-Desk-Reference-Cheat-Sheet-Edition-1.pdf"
-                    download
-                    className="btn-shine-2s w-full py-3 px-6 rounded-full bg-white hover:bg-zinc-200 text-black text-sm font-bold transition-all shadow-lg active:scale-95 flex items-center justify-center gap-1.5"
+                  <button
+                    type="button"
+                    onClick={() => setDualStyleModal(true)}
+                    className="btn-shine-2s w-full py-3 px-6 rounded-full bg-white hover:bg-zinc-200 text-black text-sm font-bold transition-all shadow-lg active:scale-95 cursor-pointer flex items-center justify-center gap-1.5"
                   >
-                    <span>⚡ ₹22 शीट डाउनलोड करें (हिंदी)</span>
+                    <span>⚡ स्टाइल चुनें व ₹22 शीट लें</span>
                     <span>→</span>
-                  </a>
+                  </button>
                   <span className="text-[11px] font-mono text-zinc-400 text-center mt-2.5">
-                    तुरंत PDF डाउनलोड · EN / HI / GU
+                    22 पेजेस · 5-पेज फ्री सैंपल · मिनिमलिस्ट व हैंडरिटन
                   </span>
                 </div>
               </div>
@@ -431,34 +511,30 @@ export function NotesHiPage() {
                 <div>
                   <div className="flex items-center justify-center gap-2 flex-wrap mb-3">
                     <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-white/[0.06] text-zinc-200 font-semibold border border-white/10">
-                      8-पेज प्रिंटेबल डेस्क शीट · 150 शॉर्टकट्स
+                      22-पेज कम्प्लीट डेस्क एडिशन · ₹1/पेज
                     </span>
                     <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-white/[0.04] text-zinc-400 border border-white/5">
                       हिंदी · English · ગુજરાતી
                     </span>
                     <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-sky-400/10 text-sky-300 border border-sky-400/20">
-                      Word · Excel · PPT · + .XLSX लैब
+                      Word · Excel · PPT · Teams · Copilot
                     </span>
                   </div>
                   <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight mb-3 text-center">
-                    Microsoft Office 365 क्विक डेस्क व 150 शॉर्टकट
+                    Microsoft Office 365 (22-पेज कम्प्लीट एडिशन)
                   </h3>
                   <ul className="text-left text-xs sm:text-sm text-zinc-300 max-w-xs mx-auto space-y-1.5 mb-4">
-                    <li className="flex items-start gap-2"><span className="text-sky-400 font-bold">✓</span><span><strong className="text-white">150 नंबर वाले शॉर्टकट्स</strong> + 6 Win कीज़</span></li>
-                    <li className="flex items-start gap-2"><span className="text-sky-400 font-bold">✓</span><span><strong className="text-white">24 Excel फॉर्मूले</strong> (XLOOKUP, LET, FILTER)</span></li>
-                    <li className="flex items-start gap-2"><span className="text-sky-400 font-bold">✓</span><span><strong className="text-white">Power Query ETL</strong> व मुफ़्त .xlsx लैब</span></li>
+                    <li className="flex items-start gap-2"><span className="text-sky-400 font-bold">✓</span><span><strong className="text-white">22 पेजेस (₹1/पेज):</strong> Word, Excel, PPT, Teams व Copilot</span></li>
+                    <li className="flex items-start gap-2"><span className="text-sky-400 font-bold">✓</span><span><strong className="text-white">2 स्टाइल्स:</strong> Minimalist + सफेद हैंडरिटन नोटबुक</span></li>
+                    <li className="flex items-start gap-2"><span className="text-sky-400 font-bold">✓</span><span><strong className="text-white">XLOOKUP, Dynamic Arrays,</strong> Power Query व Q&amp;A</span></li>
                   </ul>
                   <div className="mb-5 text-center">
                     <button
                       type="button"
-                      onClick={() => setCoverPreview({
-                        title: 'Microsoft Office 365 — क्विक डेस्क चीट शीट',
-                        image: '/images/covers/office-22-cover.jpg',
-                        subtitle: '8-पेज प्रिंटेबल डेस्क शीट · + मुफ़्त .xlsx लैब',
-                      })}
+                      onClick={() => setDualStyleModal('office-365')}
                       className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.12] border border-white/15 text-xs font-semibold text-sky-300 hover:text-sky-200 transition-all cursor-pointer"
                     >
-                      <span>👁️ कवर पेज प्रिव्यू देखें →</span>
+                      <span>👁️ दोनों स्टाइल + 5-पेज फ्री PDF देखें →</span>
                     </button>
                   </div>
                 </div>
@@ -471,16 +547,16 @@ export function NotesHiPage() {
                       78% छूट
                     </span>
                   </div>
-                  <a
-                    href="/downloads/Office-365-Quick-Desk-Reference-Cheat-Sheet-Hindi.pdf"
-                    download
-                    className="btn-shine-2s w-full py-3 px-6 rounded-full bg-white hover:bg-zinc-200 text-black text-sm font-bold transition-all shadow-lg active:scale-95 flex items-center justify-center gap-1.5"
+                  <button
+                    type="button"
+                    onClick={() => setDualStyleModal('office-365')}
+                    className="btn-shine-2s w-full py-3 px-6 rounded-full bg-white hover:bg-zinc-200 text-black text-sm font-bold transition-all shadow-lg active:scale-95 cursor-pointer flex items-center justify-center gap-1.5"
                   >
-                    <span>⚡ ₹22 शीट डाउनलोड करें (हिंदी)</span>
+                    <span>⚡ ₹22 एडिशन अनलॉक करें (स्टाइल चुनें)</span>
                     <span>→</span>
-                  </a>
+                  </button>
                   <span className="text-[11px] font-mono text-zinc-400 text-center mt-2.5">
-                    तुरंत PDF डाउनलोड · EN / HI / GU + .xlsx
+                    22 पेजेस · EN / HI / GU · दोनों स्टाइल
                   </span>
                 </div>
               </div>
@@ -490,34 +566,30 @@ export function NotesHiPage() {
                 <div>
                   <div className="flex items-center justify-center gap-2 flex-wrap mb-3">
                     <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-white/[0.06] text-zinc-200 font-semibold border border-white/10">
-                      8-पेज प्रिंटेबल डेस्क शीट · जॉब व एग्जाम रेडी
+                      22-पेज कम्प्लीट डेस्क एडिशन · ₹1/पेज
                     </span>
-                    <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-white/[0.04] text-zinc-400 border border-white/5">
-                      हिंदी · English · ગુજરાતી
+                    <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-400/20 font-semibold">
+                      2 स्टाइल्स: Minimalist + Handwritten
                     </span>
                     <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-emerald-400/10 text-emerald-300 border border-emerald-400/20">
                       RHEL · Ubuntu · Fedora · Kali
                     </span>
                   </div>
                   <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight mb-3 text-center">
-                    Linux &amp; Shell Mastery क्विक डेस्क चीट शीट
+                    Linux &amp; Shell Mastery (22-पेज एडिशन)
                   </h3>
                   <ul className="text-left text-xs sm:text-sm text-zinc-300 max-w-xs mx-auto space-y-1.5 mb-4">
-                    <li className="flex items-start gap-2"><span className="text-emerald-400 font-bold">✓</span><span><strong className="text-white">15 प्रैक्टिकल मॉड्यूल्स:</strong> FHS, chmod, Systemd व LVM</span></li>
-                    <li className="flex items-start gap-2"><span className="text-emerald-400 font-bold">✓</span><span><strong className="text-white">RHEL, Ubuntu, Fedora</strong> व Kali तुलना</span></li>
-                    <li className="flex items-start gap-2"><span className="text-emerald-400 font-bold">✓</span><span><strong className="text-white">Bash, Docker, UFW</strong> व 10 इंटरव्यू Q&amp;A</span></li>
+                    <li className="flex items-start gap-2"><span className="text-emerald-400 font-bold">✓</span><span><strong className="text-white">22 पेजेस (₹1/पेज):</strong> FHS, chmod, systemd व SSH</span></li>
+                    <li className="flex items-start gap-2"><span className="text-emerald-400 font-bold">✓</span><span><strong className="text-white">2 स्टाइल्स:</strong> Minimalist + सफेद हैंडरिटन नोटबुक</span></li>
+                    <li className="flex items-start gap-2"><span className="text-emerald-400 font-bold">✓</span><span><strong className="text-white">awk, sed, ufw, Bash,</strong> Docker व टॉप 10 Q&amp;A</span></li>
                   </ul>
                   <div className="mb-5 text-center">
                     <button
                       type="button"
-                      onClick={() => setCoverPreview({
-                        title: 'Linux & Shell Mastery — क्विक डेस्क चीट शीट',
-                        image: '/images/covers/linux-22-cover.jpg',
-                        subtitle: '8-पेज प्रिंटेबल डेस्क शीट · EN / HI / GU',
-                      })}
+                      onClick={() => setDualStyleModal('linux')}
                       className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.12] border border-white/15 text-xs font-semibold text-emerald-300 hover:text-emerald-200 transition-all cursor-pointer"
                     >
-                      <span>👁️ कवर पेज प्रिव्यू देखें →</span>
+                      <span>👁️ दोनों स्टाइल + 5-पेज फ्री PDF देखें →</span>
                     </button>
                   </div>
                 </div>
@@ -530,16 +602,16 @@ export function NotesHiPage() {
                       78% छूट
                     </span>
                   </div>
-                  <a
-                    href="/downloads/Linux-Quick-Desk-Reference-Cheat-Sheet-Hindi.pdf"
-                    download
-                    className="btn-shine-2s w-full py-3 px-6 rounded-full bg-white hover:bg-zinc-200 text-black text-sm font-bold transition-all shadow-lg active:scale-95 flex items-center justify-center gap-1.5"
+                  <button
+                    type="button"
+                    onClick={() => setDualStyleModal('linux')}
+                    className="btn-shine-2s w-full py-3 px-6 rounded-full bg-white hover:bg-zinc-200 text-black text-sm font-bold transition-all shadow-lg active:scale-95 cursor-pointer flex items-center justify-center gap-1.5"
                   >
-                    <span>⚡ ₹22 शीट डाउनलोड करें (हिंदी)</span>
+                    <span>⚡ ₹22 एडिशन अनलॉक करें (स्टाइल चुनें)</span>
                     <span>→</span>
-                  </a>
+                  </button>
                   <span className="text-[11px] font-mono text-zinc-400 text-center mt-2.5">
-                    तुरंत PDF डाउनलोड · EN / HI / GU
+                    22 पेजेस · EN / HI / GU · दोनों स्टाइल
                   </span>
                 </div>
               </div>
@@ -549,34 +621,30 @@ export function NotesHiPage() {
                 <div>
                   <div className="flex items-center justify-center gap-2 flex-wrap mb-3">
                     <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-white/[0.06] text-zinc-200 font-semibold border border-white/10">
-                      8-पेज प्रिंटेबल डेस्क शीट · Kali व OWASP
+                      22-पेज कम्प्लीट डेस्क एडिशन · ₹1/पेज
                     </span>
-                    <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-white/[0.04] text-zinc-400 border border-white/5">
-                      हिंदी · English · ગુજરાતી
+                    <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-400/20 font-semibold">
+                      2 स्टाइल्स: Minimalist + Handwritten
                     </span>
                     <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-rose-500/10 text-rose-300 border border-rose-500/20">
-                      Nmap · SQLi · VirusTotal · करियर पथ
+                      Kali · Nmap · OWASP · SOC
                     </span>
                   </div>
                   <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight mb-3 text-center">
-                    Ethical Hacking &amp; Cyber Security डेस्क शीट
+                    Ethical Hacking &amp; Security (22-पेज एडिशन)
                   </h3>
                   <ul className="text-left text-xs sm:text-sm text-zinc-300 max-w-xs mx-auto space-y-1.5 mb-4">
-                    <li className="flex items-start gap-2"><span className="text-rose-400 font-bold">✓</span><span><strong className="text-white">Kali लैब, Nmap</strong> व Wireshark फ़िल्टर्स</span></li>
-                    <li className="flex items-start gap-2"><span className="text-rose-400 font-bold">✓</span><span><strong className="text-white">OWASP Top 10, SQLi</strong> व क्रिप्टोग्राफ़ी डायग्राम</span></li>
-                    <li className="flex items-start gap-2"><span className="text-rose-400 font-bold">✓</span><span><strong className="text-white">VirusTotal, EICAR, HTB</strong> व टॉप GitHub Repos</span></li>
+                    <li className="flex items-start gap-2"><span className="text-rose-400 font-bold">✓</span><span><strong className="text-white">22 पेजेस (₹1/पेज):</strong> Kali लैब, Nmap व Wireshark</span></li>
+                    <li className="flex items-start gap-2"><span className="text-rose-400 font-bold">✓</span><span><strong className="text-white">2 स्टाइल्स:</strong> Minimalist + सफेद हैंडरिटन नोटबुक</span></li>
+                    <li className="flex items-start gap-2"><span className="text-rose-400 font-bold">✓</span><span><strong className="text-white">OWASP Top 10, SQLi,</strong> Burp, Metasploit व Q&amp;A</span></li>
                   </ul>
                   <div className="mb-5 text-center">
                     <button
                       type="button"
-                      onClick={() => setCoverPreview({
-                        title: 'Ethical Hacking & Cyber Security — क्विक डेस्क शीट',
-                        image: '/images/covers/eh-22-cover.jpg',
-                        subtitle: '8-पेज प्रिंटेबल डेस्क शीट · EN / HI / GU',
-                      })}
+                      onClick={() => setDualStyleModal('hacking')}
                       className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.12] border border-white/15 text-xs font-semibold text-rose-300 hover:text-rose-200 transition-all cursor-pointer"
                     >
-                      <span>👁️ कवर पेज प्रिव्यू देखें →</span>
+                      <span>👁️ दोनों स्टाइल + 5-पेज फ्री PDF देखें →</span>
                     </button>
                   </div>
                 </div>
@@ -589,16 +657,16 @@ export function NotesHiPage() {
                       78% छूट
                     </span>
                   </div>
-                  <a
-                    href="/downloads/Ethical-Hacking-Cyber-Security-Quick-Desk-Cheat-Sheet-Hindi.pdf"
-                    download
-                    className="btn-shine-2s w-full py-3 px-6 rounded-full bg-white hover:bg-zinc-200 text-black text-sm font-bold transition-all shadow-lg active:scale-95 flex items-center justify-center gap-1.5"
+                  <button
+                    type="button"
+                    onClick={() => setDualStyleModal('hacking')}
+                    className="btn-shine-2s w-full py-3 px-6 rounded-full bg-white hover:bg-zinc-200 text-black text-sm font-bold transition-all shadow-lg active:scale-95 cursor-pointer flex items-center justify-center gap-1.5"
                   >
-                    <span>⚡ ₹22 शीट डाउनलोड करें (हिंदी)</span>
+                    <span>⚡ ₹22 एडिशन अनलॉक करें (स्टाइल चुनें)</span>
                     <span>→</span>
-                  </a>
+                  </button>
                   <span className="text-[11px] font-mono text-zinc-400 text-center mt-2.5">
-                    तुरंत PDF डाउनलोड · EN / HI / GU
+                    22 पेजेस · EN / HI / GU · दोनों स्टाइल
                   </span>
                 </div>
               </div>
@@ -608,34 +676,30 @@ export function NotesHiPage() {
                 <div>
                   <div className="flex items-center justify-center gap-2 flex-wrap mb-3">
                     <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-white/[0.06] text-zinc-200 font-semibold border border-white/10">
-                      10-पेज प्रिंटेबल डेस्क शीट · CCNA 200-301
+                      22-पेज कम्प्लीट डेस्क एडिशन · ₹1/पेज
                     </span>
-                    <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-white/[0.04] text-zinc-400 border border-white/5">
-                      हिंदी · English · ગુજરાતી
+                    <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-400/20 font-semibold">
+                      2 स्टाइल्स: Minimalist + Handwritten
                     </span>
                     <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-sky-500/10 text-sky-300 border border-sky-500/20">
-                      OSI · IPv4/IPv6 · Subnetting · OSPF
+                      OSI · Subnetting · OSPF · ACL
                     </span>
                   </div>
                   <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight mb-3 text-center">
-                    Cisco CCNA 200-301 &amp; Networking डेस्क शीट
+                    Cisco CCNA 200-301 (22-पेज एडिशन)
                   </h3>
                   <ul className="text-left text-xs sm:text-sm text-zinc-300 max-w-xs mx-auto space-y-1.5 mb-4">
-                    <li className="flex items-start gap-2"><span className="text-sky-400 font-bold">✓</span><span><strong className="text-white">नेटवर्क प्रकार, डिवाइस, OSI</strong> व फाइबर/PoE</span></li>
-                    <li className="flex items-start gap-2"><span className="text-sky-400 font-bold">✓</span><span><strong className="text-white">IPv4 सबनेटिंग (/16–/32)</strong>, VLSM व IPv6</span></li>
-                    <li className="flex items-start gap-2"><span className="text-sky-400 font-bold">✓</span><span><strong className="text-white">VLANs, STP, OSPF, ACL/NAT</strong> व टॉप 10 Q&amp;A</span></li>
+                    <li className="flex items-start gap-2"><span className="text-sky-400 font-bold">✓</span><span><strong className="text-white">22 पेजेस (₹1/पेज):</strong> OSI, IPv4/IPv6 व सबनेटिंग</span></li>
+                    <li className="flex items-start gap-2"><span className="text-sky-400 font-bold">✓</span><span><strong className="text-white">2 स्टाइल्स:</strong> Minimalist + सफेद हैंडरिटन नोटबुक</span></li>
+                    <li className="flex items-start gap-2"><span className="text-sky-400 font-bold">✓</span><span><strong className="text-white">VLANs, STP, OSPF, NAT/ACL</strong> व टॉप 10 Q&amp;A</span></li>
                   </ul>
                   <div className="mb-5 text-center">
                     <button
                       type="button"
-                      onClick={() => setCoverPreview({
-                        title: 'Cisco CCNA 200-301 & Networking — क्विक डेस्क शीट',
-                        image: '/images/covers/ccna-22-cover.jpg',
-                        subtitle: '10-पेज प्रिंटेबल डेस्क शीट · EN / HI / GU',
-                      })}
+                      onClick={() => setDualStyleModal('ccna')}
                       className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.12] border border-white/15 text-xs font-semibold text-sky-300 hover:text-sky-200 transition-all cursor-pointer"
                     >
-                      <span>👁️ कवर पेज प्रिव्यू देखें →</span>
+                      <span>👁️ दोनों स्टाइल + 5-पेज फ्री PDF देखें →</span>
                     </button>
                   </div>
                 </div>
@@ -648,16 +712,16 @@ export function NotesHiPage() {
                       78% छूट
                     </span>
                   </div>
-                  <a
-                    href="/downloads/CCNA-200-301-Networking-Quick-Desk-Cheat-Sheet-Hindi.pdf"
-                    download
-                    className="btn-shine-2s w-full py-3 px-6 rounded-full bg-white hover:bg-zinc-200 text-black text-sm font-bold transition-all shadow-lg active:scale-95 flex items-center justify-center gap-1.5"
+                  <button
+                    type="button"
+                    onClick={() => setDualStyleModal('ccna')}
+                    className="btn-shine-2s w-full py-3 px-6 rounded-full bg-white hover:bg-zinc-200 text-black text-sm font-bold transition-all shadow-lg active:scale-95 cursor-pointer flex items-center justify-center gap-1.5"
                   >
-                    <span>⚡ ₹22 शीट डाउनलोड करें (हिंदी)</span>
+                    <span>⚡ ₹22 एडिशन अनलॉक करें (स्टाइल चुनें)</span>
                     <span>→</span>
-                  </a>
+                  </button>
                   <span className="text-[11px] font-mono text-zinc-400 text-center mt-2.5">
-                    तुरंत PDF डाउनलोड · EN / HI / GU
+                    22 पेजेस · EN / HI / GU · दोनों स्टाइल
                   </span>
                 </div>
               </div>
@@ -667,34 +731,30 @@ export function NotesHiPage() {
                 <div>
                   <div className="flex items-center justify-center gap-2 flex-wrap mb-3">
                     <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-white/[0.06] text-zinc-200 font-semibold border border-white/10">
-                      10-पेज प्रिंटेबल डेस्क शीट · GenAI व Agents
+                      22-पेज कम्प्लीट डेस्क एडिशन · ₹1/पेज
                     </span>
-                    <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-white/[0.04] text-zinc-400 border border-white/5">
-                      हिंदी · English · ગુજરાતી
+                    <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-400/20 font-semibold">
+                      2 स्टाइल्स: Minimalist + Handwritten
                     </span>
                     <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-violet-500/10 text-violet-300 border border-violet-500/20">
-                      Prompts · RAG · MCP · फ्री टूल्स
+                      Prompts · RAG · Agents · MCP
                     </span>
                   </div>
                   <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight mb-3 text-center">
-                    AI Prompt Engineering &amp; Generative AI डेस्क शीट
+                    AI Prompt Engineering (22-पेज एडिशन)
                   </h3>
                   <ul className="text-left text-xs sm:text-sm text-zinc-300 max-w-xs mx-auto space-y-1.5 mb-4">
-                    <li className="flex items-start gap-2"><span className="text-violet-400 font-bold">✓</span><span><strong className="text-white">RTF/CO-STAR, इमेज प्रॉम्प्ट</strong> व प्रो वॉल्ट</span></li>
-                    <li className="flex items-start gap-2"><span className="text-violet-400 font-bold">✓</span><span><strong className="text-white">RAG, Vector DB, AI Agents</strong> व MCP</span></li>
-                    <li className="flex items-start gap-2"><span className="text-violet-400 font-bold">✓</span><span><strong className="text-white">Free vs Paid टूल्स, GitHub</strong> व टॉप 10 Q&amp;A</span></li>
+                    <li className="flex items-start gap-2"><span className="text-violet-400 font-bold">✓</span><span><strong className="text-white">22 पेजेस (₹1/पेज):</strong> RCCTOF, CoT व Few-Shot</span></li>
+                    <li className="flex items-start gap-2"><span className="text-violet-400 font-bold">✓</span><span><strong className="text-white">2 स्टाइल्स:</strong> Minimalist + सफेद हैंडरिटन नोटबुक</span></li>
+                    <li className="flex items-start gap-2"><span className="text-violet-400 font-bold">✓</span><span><strong className="text-white">RAG, AI Agents, Excel/SQL</strong> प्रॉम्प्ट्स व Q&amp;A</span></li>
                   </ul>
                   <div className="mb-5 text-center">
                     <button
                       type="button"
-                      onClick={() => setCoverPreview({
-                        title: 'AI Prompt Engineering & Generative AI — क्विक डेस्क शीट',
-                        image: '/images/covers/ai-22-cover.jpg',
-                        subtitle: '10-पेज प्रिंटेबल डेस्क शीट · EN / HI / GU',
-                      })}
+                      onClick={() => setDualStyleModal('ai')}
                       className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.12] border border-white/15 text-xs font-semibold text-violet-300 hover:text-violet-200 transition-all cursor-pointer"
                     >
-                      <span>👁️ कवर पेज प्रिव्यू देखें →</span>
+                      <span>👁️ दोनों स्टाइल + 5-पेज फ्री PDF देखें →</span>
                     </button>
                   </div>
                 </div>
@@ -707,16 +767,16 @@ export function NotesHiPage() {
                       78% छूट
                     </span>
                   </div>
-                  <a
-                    href="/downloads/AI-Prompt-Engineering-GenAI-Quick-Desk-Cheat-Sheet-Hindi.pdf"
-                    download
-                    className="btn-shine-2s w-full py-3 px-6 rounded-full bg-white hover:bg-zinc-200 text-black text-sm font-bold transition-all shadow-lg active:scale-95 flex items-center justify-center gap-1.5"
+                  <button
+                    type="button"
+                    onClick={() => setDualStyleModal('ai')}
+                    className="btn-shine-2s w-full py-3 px-6 rounded-full bg-white hover:bg-zinc-200 text-black text-sm font-bold transition-all shadow-lg active:scale-95 cursor-pointer flex items-center justify-center gap-1.5"
                   >
-                    <span>⚡ ₹22 शीट डाउनलोड करें (हिंदी)</span>
+                    <span>⚡ ₹22 एडिशन अनलॉक करें (स्टाइल चुनें)</span>
                     <span>→</span>
-                  </a>
+                  </button>
                   <span className="text-[11px] font-mono text-zinc-400 text-center mt-2.5">
-                    तुरंत PDF डाउनलोड · EN / HI / GU
+                    22 पेजेस · EN / HI / GU · दोनों स्टाइल
                   </span>
                 </div>
               </div>
@@ -726,34 +786,30 @@ export function NotesHiPage() {
                 <div>
                   <div className="flex items-center justify-center gap-2 flex-wrap mb-3">
                     <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-white/[0.06] text-zinc-200 font-semibold border border-white/10">
-                      10-पेज प्रिंटेबल डेस्क शीट · Python 3.12+
+                      22-पेज कम्प्लीट डेस्क एडिशन · ₹1/पेज
                     </span>
-                    <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-white/[0.04] text-zinc-400 border border-white/5">
-                      हिंदी · English · ગુજરાતી
+                    <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-400/20 font-semibold">
+                      2 स्टाइल्स: Minimalist + Handwritten
                     </span>
                     <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-blue-500/10 text-blue-300 border border-blue-500/20">
-                      Core · OOP · Automation · Python+AI
+                      Core · OOP · Pandas · FastAPI
                     </span>
                   </div>
                   <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight mb-3 text-center">
-                    Python Programming &amp; Automation डेस्क शीट
+                    Python &amp; Automation (22-पेज एडिशन)
                   </h3>
                   <ul className="text-left text-xs sm:text-sm text-zinc-300 max-w-xs mx-auto space-y-1.5 mb-4">
-                    <li className="flex items-start gap-2"><span className="text-blue-400 font-bold">✓</span><span><strong className="text-white">डेटा स्ट्रक्चर्स, OOP</strong> व फाइल/JSON हैंडलिंग</span></li>
-                    <li className="flex items-start gap-2"><span className="text-blue-400 font-bold">✓</span><span><strong className="text-white">ऑटोमेशन स्क्रिप्ट्स, Pandas</strong> व FastAPI</span></li>
-                    <li className="flex items-start gap-2"><span className="text-blue-400 font-bold">✓</span><span><strong className="text-white">Python + AI (RAG/Agents)</strong> व Future 2030</span></li>
+                    <li className="flex items-start gap-2"><span className="text-blue-400 font-bold">✓</span><span><strong className="text-white">22 पेजेस (₹1/पेज):</strong> डेटा टाइप्स, Dicts व OOP</span></li>
+                    <li className="flex items-start gap-2"><span className="text-blue-400 font-bold">✓</span><span><strong className="text-white">2 स्टाइल्स:</strong> Minimalist + सफेद हैंडरिटन नोटबुक</span></li>
+                    <li className="flex items-start gap-2"><span className="text-blue-400 font-bold">✓</span><span><strong className="text-white">Pandas, FastAPI, pytest</strong> व टॉप 10 Q&amp;A</span></li>
                   </ul>
                   <div className="mb-5 text-center">
                     <button
                       type="button"
-                      onClick={() => setCoverPreview({
-                        title: 'Python Programming & Automation — क्विक डेस्क शीट',
-                        image: '/images/covers/python-22-cover.jpg',
-                        subtitle: '10-पेज प्रिंटेबल डेस्क शीट · EN / HI / GU',
-                      })}
+                      onClick={() => setDualStyleModal('python')}
                       className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.12] border border-white/15 text-xs font-semibold text-blue-300 hover:text-blue-200 transition-all cursor-pointer"
                     >
-                      <span>👁️ कवर पेज प्रिव्यू देखें →</span>
+                      <span>👁️ दोनों स्टाइल + 5-पेज फ्री PDF देखें →</span>
                     </button>
                   </div>
                 </div>
@@ -766,16 +822,16 @@ export function NotesHiPage() {
                       78% छूट
                     </span>
                   </div>
-                  <a
-                    href="/downloads/Python-Programming-Automation-Quick-Desk-Cheat-Sheet-Hindi.pdf"
-                    download
-                    className="btn-shine-2s w-full py-3 px-6 rounded-full bg-white hover:bg-zinc-200 text-black text-sm font-bold transition-all shadow-lg active:scale-95 flex items-center justify-center gap-1.5"
+                  <button
+                    type="button"
+                    onClick={() => setDualStyleModal('python')}
+                    className="btn-shine-2s w-full py-3 px-6 rounded-full bg-white hover:bg-zinc-200 text-black text-sm font-bold transition-all shadow-lg active:scale-95 cursor-pointer flex items-center justify-center gap-1.5"
                   >
-                    <span>⚡ ₹22 शीट डाउनलोड करें (हिंदी)</span>
+                    <span>⚡ ₹22 एडिशन अनलॉक करें (स्टाइल चुनें)</span>
                     <span>→</span>
-                  </a>
+                  </button>
                   <span className="text-[11px] font-mono text-zinc-400 text-center mt-2.5">
-                    तुरंत PDF डाउनलोड · EN / HI / GU
+                    22 पेजेस · EN / HI / GU · दोनों स्टाइल
                   </span>
                 </div>
               </div>
@@ -785,34 +841,30 @@ export function NotesHiPage() {
                 <div>
                   <div className="flex items-center justify-center gap-2 flex-wrap mb-3">
                     <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-white/[0.06] text-zinc-200 font-semibold border border-white/10">
-                      10-पेज प्रिंटेबल डेस्क शीट · Git व CI/CD
+                      22-पेज कम्प्लीट डेस्क एडिशन · ₹1/पेज
                     </span>
-                    <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-white/[0.04] text-zinc-400 border border-white/5">
-                      हिंदी · English · ગુજરાતી
+                    <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-400/20 font-semibold">
+                      2 स्टाइल्स: Minimalist + Handwritten
                     </span>
                     <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-orange-500/10 text-orange-300 border border-orange-500/20">
-                      Branching · PRs · Actions · Top 10 Repos
+                      Branching · PRs · Rebase · CI/CD
                     </span>
                   </div>
                   <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight mb-3 text-center">
-                    Git &amp; GitHub Mastery डेस्क शीट
+                    Git &amp; GitHub Mastery (22-पेज एडिशन)
                   </h3>
                   <ul className="text-left text-xs sm:text-sm text-zinc-300 max-w-xs mx-auto space-y-1.5 mb-4">
-                    <li className="flex items-start gap-2"><span className="text-orange-400 font-bold">✓</span><span><strong className="text-white">4-एरिया वर्कफ़्लो, SSH</strong> व Merge कॉन्फ्लिक्ट्स</span></li>
-                    <li className="flex items-start gap-2"><span className="text-orange-400 font-bold">✓</span><span><strong className="text-white">Reset/Reflog, Open-Source PR</strong> व Actions</span></li>
-                    <li className="flex items-start gap-2"><span className="text-orange-400 font-bold">✓</span><span><strong className="text-white">AI + Git, Top 10 Starred Repos</strong> व Q&amp;A</span></li>
+                    <li className="flex items-start gap-2"><span className="text-orange-400 font-bold">✓</span><span><strong className="text-white">22 पेजेस (₹1/पेज):</strong> 3-Tree मॉडल व SSH कीज़</span></li>
+                    <li className="flex items-start gap-2"><span className="text-orange-400 font-bold">✓</span><span><strong className="text-white">2 स्टाइल्स:</strong> Minimalist + सफेद हैंडरिटन नोटबुक</span></li>
+                    <li className="flex items-start gap-2"><span className="text-orange-400 font-bold">✓</span><span><strong className="text-white">Reset/Revert/Reflog,</strong> Conflicts व Actions</span></li>
                   </ul>
                   <div className="mb-5 text-center">
                     <button
                       type="button"
-                      onClick={() => setCoverPreview({
-                        title: 'Git & GitHub Mastery — क्विक डेस्क शीट',
-                        image: '/images/covers/git-22-cover.jpg',
-                        subtitle: '10-पेज प्रिंटेबल डेस्क शीट · EN / HI / GU',
-                      })}
+                      onClick={() => setDualStyleModal('git')}
                       className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.12] border border-white/15 text-xs font-semibold text-orange-300 hover:text-orange-200 transition-all cursor-pointer"
                     >
-                      <span>👁️ कवर पेज प्रिव्यू देखें →</span>
+                      <span>👁️ दोनों स्टाइल + 5-पेज फ्री PDF देखें →</span>
                     </button>
                   </div>
                 </div>
@@ -825,16 +877,16 @@ export function NotesHiPage() {
                       78% छूट
                     </span>
                   </div>
-                  <a
-                    href="/downloads/Git-GitHub-Mastery-Quick-Desk-Cheat-Sheet-Hindi.pdf"
-                    download
-                    className="btn-shine-2s w-full py-3 px-6 rounded-full bg-white hover:bg-zinc-200 text-black text-sm font-bold transition-all shadow-lg active:scale-95 flex items-center justify-center gap-1.5"
+                  <button
+                    type="button"
+                    onClick={() => setDualStyleModal('git')}
+                    className="btn-shine-2s w-full py-3 px-6 rounded-full bg-white hover:bg-zinc-200 text-black text-sm font-bold transition-all shadow-lg active:scale-95 cursor-pointer flex items-center justify-center gap-1.5"
                   >
-                    <span>⚡ ₹22 शीट डाउनलोड करें (हिंदी)</span>
+                    <span>⚡ ₹22 एडिशन अनलॉक करें (स्टाइल चुनें)</span>
                     <span>→</span>
-                  </a>
+                  </button>
                   <span className="text-[11px] font-mono text-zinc-400 text-center mt-2.5">
-                    तुरंत PDF डाउनलोड · EN / HI / GU
+                    22 पेजेस · EN / HI / GU · दोनों स्टाइल
                   </span>
                 </div>
               </div>
@@ -1017,6 +1069,125 @@ export function NotesHiPage() {
             </Link>
           </div>
         </div>
+
+        {/* Dual-Style Preview & Chooser Modal (Hindi — All 8 Subjects · 22 Pages) */}
+        {dualStyleModal && (() => {
+          const bookId = dualStyleModal === true ? 'tally' : dualStyleModal;
+          const cfg = DUAL_22P_CONFIG_HI[bookId] || DUAL_22P_CONFIG_HI.tally;
+          const langDir = selectedNoteLang === 'en' ? '' : `${selectedNoteLang}/`;
+          const stylePrefix = selectedNoteStyle === 'minimalist' ? 'min' : 'hw';
+          const langLabel = selectedNoteLang === 'hi' ? 'Hindi' : selectedNoteLang === 'gu' ? 'Gujarati' : 'English';
+          const styleLabel = selectedNoteStyle === 'minimalist' ? 'Minimalist' : 'Handwritten';
+          return (
+          <div
+            className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 animate-fadeIn overflow-y-auto"
+            onClick={() => setDualStyleModal(false)}
+          >
+            <div
+              className="relative max-w-3xl w-full rounded-3xl bg-[#111216] border border-white/15 p-4 sm:p-6 shadow-2xl my-auto"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-start justify-between gap-3 mb-4">
+                <div>
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-cyan-400 font-bold">22 पेजेस · ₹1 प्रति पेज · अपना पसंदीदा स्टाइल चुनें</span>
+                  <h4 className="text-lg sm:text-xl font-bold text-white mt-0.5">{cfg.title} — दोनों एडिशन का प्रिव्यू</h4>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setDualStyleModal(false)}
+                  className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-sm font-bold cursor-pointer shrink-0"
+                >
+                  ✕
+                </button>
+              </div>
+
+              <div className="grid grid-cols-3 gap-2 mb-3">
+                {[
+                  { id: 'hi', label: '🇮🇳 हिंदी (Hindi)', sub: 'सरल हिंदी भाषा' },
+                  { id: 'gu', label: '🇮🇳 ગુજરાતી (Gujarati)', sub: 'સરળ ગુજરાતી ભાષા' },
+                  { id: 'en', label: '🇬🇧 English', sub: 'English Edition' },
+                ].map((l) => (
+                  <button
+                    key={l.id}
+                    type="button"
+                    onClick={() => setSelectedNoteLang(l.id)}
+                    className={`px-2.5 py-2 rounded-xl border text-left transition-all cursor-pointer ${
+                      selectedNoteLang === l.id
+                        ? 'bg-emerald-500/20 border-emerald-400 text-white'
+                        : 'bg-white/[0.03] border-white/10 text-zinc-400 hover:text-white'
+                    }`}
+                  >
+                    <div className="text-[11px] sm:text-xs font-bold truncate">{l.label}</div>
+                    <div className="text-[10px] font-mono text-zinc-400 truncate">{l.sub}</div>
+                  </button>
+                ))}
+              </div>
+
+              <div className="grid grid-cols-2 gap-2.5 mb-4">
+                <button
+                  type="button"
+                  onClick={() => setSelectedNoteStyle('minimalist')}
+                  className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
+                    selectedNoteStyle === 'minimalist'
+                      ? 'bg-blue-500/20 border-blue-400 text-white'
+                      : 'bg-white/[0.03] border-white/10 text-zinc-400 hover:text-white'
+                  }`}
+                >
+                  <div className="text-xs sm:text-sm font-bold">🎨 2-Color Minimalist</div>
+                  <div className="text-[11px] font-mono text-zinc-300 mt-0.5">डीप स्लेट + ब्लू · ऑफिस व प्रो प्रिंट</div>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSelectedNoteStyle('handwritten')}
+                  className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
+                    selectedNoteStyle === 'handwritten'
+                      ? 'bg-amber-500/20 border-amber-400 text-white'
+                      : 'bg-white/[0.03] border-white/10 text-zinc-400 hover:text-white'
+                  }`}
+                >
+                  <div className="text-xs sm:text-sm font-bold">📓 Handwritten Notebook</div>
+                  <div className="text-[11px] font-mono text-zinc-300 mt-0.5">सफेद रूल पेपर · विज़ुअल व कार्टून</div>
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                <div className="rounded-2xl overflow-hidden border border-white/10 bg-white p-1.5">
+                  <div className="text-[10px] font-mono text-zinc-600 font-bold px-1.5 pb-1">सैंपल पेज 2 · पूरा 22-पेज इंडेक्स ({langLabel})</div>
+                  <img
+                    src={`/previews/${cfg.folder}/${langDir}${stylePrefix}-p2.png`}
+                    alt={`${cfg.title} Page 2 Preview (${langLabel})`}
+                    className="w-full h-auto max-h-[36vh] object-contain mx-auto rounded-lg"
+                  />
+                </div>
+                <div className="rounded-2xl overflow-hidden border border-white/10 bg-white p-1.5">
+                  <div className="text-[10px] font-mono text-zinc-600 font-bold px-1.5 pb-1">{cfg.label2} ({langLabel})</div>
+                  <img
+                    src={`/previews/${cfg.folder}/${langDir}${stylePrefix}-${cfg.tag2}.png`}
+                    alt={`${cfg.title} ${cfg.tag2} Preview (${langLabel})`}
+                    className="w-full h-auto max-h-[36vh] object-contain mx-auto rounded-lg"
+                  />
+                </div>
+              </div>
+
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 pt-2 border-t border-white/10">
+                <a
+                  href={`/downloads/${cfg.prefix}-5Page-Free-Preview-${styleLabel}-${langLabel}.pdf`}
+                  download
+                  className="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs sm:text-sm font-bold text-center transition-all"
+                >
+                  ⬇ 5-पेज फ्री प्रिव्यू ({styleLabel} · {langLabel})
+                </a>
+                <a
+                  href={`/notes?book=${bookId}&plan=cheatsheet&style=${selectedNoteStyle}&lang=${selectedNoteLang}`}
+                  className="btn-shine-2s px-5 py-2.5 rounded-full bg-white hover:bg-zinc-200 text-black text-xs sm:text-sm font-bold text-center transition-all"
+                >
+                  ⚡ फुल 22 पेजेस अनलॉक करें (₹22 · {styleLabel} · {langLabel}) →
+                </a>
+              </div>
+            </div>
+          </div>
+          );
+        })()}
 
         {/* 22rs Promo Reel Video Modal */}
         {showReelModal && (
