@@ -53,7 +53,7 @@ export function Hero() {
             to={isHindi ? "/hi/notes" : "/notes"}
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-emerald-400 hover:bg-emerald-300 text-black font-extrabold text-sm sm:text-base transition-all shadow-xl shadow-emerald-500/20 active:scale-[0.98]"
           >
-            <span>{isHindi ? '📚 नोट्स देखें (₹49)' : '📚 Browse Notes (₹49)'}</span>
+            <span>{isHindi ? '📚 नोट्स देखें (₹22 से शुरू)' : '📚 Browse Notes (From ₹22)'}</span>
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" />
             </svg>
@@ -87,8 +87,8 @@ export function Hero() {
             <div className="text-xs sm:text-sm text-[#86868B] font-medium mt-1">Live Simulators</div>
           </div>
           <div className="p-2 text-center border-l border-white/[0.08]">
-            <div className="text-2xl sm:text-4xl font-extrabold text-emerald-400 tracking-tight">₹49</div>
-            <div className="text-xs sm:text-sm text-[#86868B] font-medium mt-1">Student Notes</div>
+            <div className="text-2xl sm:text-4xl font-extrabold text-emerald-400 tracking-tight">₹22+</div>
+            <div className="text-xs sm:text-sm text-[#86868B] font-medium mt-1">22-Page &amp; Master Notes</div>
           </div>
         </div>
       </div>
