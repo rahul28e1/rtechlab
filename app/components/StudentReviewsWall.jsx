@@ -149,57 +149,6 @@ export function StudentReviewsWall() {
           ))}
         </div>
 
-        {/* ── Upcoming Tracks Laboratory (Clean Minimalist Banner) ────────── */}
-        <div className="rounded-2xl sm:rounded-3xl bg-gradient-to-r from-[#0d0f17] via-[#090b10] to-[#0d0f17] border border-white/[0.08] p-6 sm:p-8">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-6">
-            <div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-[11px] font-mono font-semibold mb-2">
-                <span>🔬 In The RTechLab Incubator</span>
-              </div>
-              <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-                Upcoming 2027 Handbooks Under Research
-              </h3>
-              <p className="text-xs sm:text-sm text-[#86868B] mt-1">
-                Written strictly from real production logs and enterprise Cisco/Linux standards. Currently in peer-review.
-              </p>
-            </div>
-
-            <a
-              href="https://whatsapp.com/channel/0029VbETSEpBvvsaksASaJ0i"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-extrabold transition-all shadow-md shadow-emerald-500/20 active:scale-95 shrink-0"
-            >
-              <span>🔔 Get Launch Alerts on WhatsApp</span>
-              <span>&rarr;</span>
-            </a>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {UPCOMING_TRACKS.map((track) => (
-              <div
-                key={track.title}
-                className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] flex items-start gap-3.5"
-              >
-                <span className="text-2xl shrink-0 p-1 rounded-lg bg-white/[0.04]">
-                  {track.icon}
-                </span>
-                <div>
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className="text-[10px] font-mono text-cyan-400 font-semibold bg-cyan-500/10 px-2 py-0.5 rounded">
-                      {track.timeline}
-                    </span>
-                    <span className="text-[10px] font-mono text-[#86868B]">{track.tag}</span>
-                  </div>
-                  <h4 className="text-xs sm:text-sm font-bold text-white tracking-tight mb-1">
-                    {track.title}
-                  </h4>
-                  <p className="text-[11px] text-[#86868B] leading-relaxed">{track.summary}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   );

@@ -1,12 +1,10 @@
 import React from 'react';
 import { Hero } from '../components/Hero';
 import { FeaturedNotesShelf } from '../components/FeaturedNotesShelf';
-import { QuickInterviewQuiz } from '../components/QuickInterviewQuiz';
-import { StudentReviewsWall } from '../components/StudentReviewsWall';
-import { InterviewPrepSection } from '../components/InterviewPrepSection';
 import { FreeToolsSection } from '../components/FreeToolsSection';
+import { FounderMottoBanner } from '../components/FounderMottoBanner';
 import { SystemDesignShowcase } from '../../src/components/SystemDesignShowcase';
-import { AboutSection } from '../../src/components/AboutSection';
+import { StudentReviewsWall } from '../components/StudentReviewsWall';
 import { WhatsAppCommunityCard } from '../components/WhatsAppCommunityCard';
 
 export default function HomePage() {
@@ -15,15 +13,12 @@ export default function HomePage() {
       <Hero />
       <FeaturedNotesShelf />
       <FreeToolsSection />
-      <QuickInterviewQuiz />
-      <StudentReviewsWall />
+      <FounderMottoBanner />
       <SystemDesignShowcase />
-      <InterviewPrepSection />
-      <section className="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <StudentReviewsWall />
+      <section className="py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <WhatsAppCommunityCard />
       </section>
-      <AboutSection />
     </>
   );
 }
-

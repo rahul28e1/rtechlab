@@ -1,5 +1,5 @@
-import React, { useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router';
 import { TOOLS } from '../../src/data/toolCatalog';
 
 const CATEGORIES_META = [
@@ -235,6 +235,7 @@ export function InteractiveNotesStudio({
   onWatchReel,
   defaultLang = 'en',
 }) {
+  const location = useLocation();
   const [activeCategory, setActiveCategory] = useState('all');
   const [selectedId, setSelectedId] = useState('tally');
   const [styleChoice, setStyleChoice] = useState('minimalist');
@@ -242,6 +243,20 @@ export function InteractiveNotesStudio({
   const [previewPage, setPreviewPage] = useState(1); // 1 to 5 (exact 5-page free PDF)
   const [slideDir, setSlideDir] = useState('next'); // 'next' | 'prev' for Apple slide effect
   const stripRef = useRef(null);
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const book = params.get('book');
+    const style = params.get('style');
+    const lang = params.get('lang');
+    if (book && SUBJECTS_22.some((s) => s.id === book)) {
+      setActiveCategory('all');
+      setSelectedId(book);
+      setPreviewPage(1);
+    }
+    if (style === 'handwritten' || style === 'minimalist') setStyleChoice(style);
+    if (lang === 'en' || lang === 'hi' || lang === 'gu') setLangChoice(lang);
+  }, [location.search]);
 
   const filteredSubjects = useMemo(() => {
     if (activeCategory === 'all') return SUBJECTS_22;

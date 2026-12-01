@@ -1,94 +1,127 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router';
 
+const COVER_SHOWCASE = [
+  { id: 'tally', img: '/images/covers/tally-22-cover.jpg', label: 'Tally Prime' },
+  { id: 'office-365', img: '/images/covers/office-22-cover.jpg', label: 'Office 365' },
+  { id: 'ccna', img: '/images/covers/ccna-22-cover.jpg', label: 'Cisco CCNA' },
+  { id: 'linux', img: '/images/covers/linux-22-cover.jpg', label: 'Linux & Shell' },
+  { id: 'hacking', img: '/images/covers/eh-22-cover.jpg', label: 'Ethical Hacking' },
+  { id: 'python', img: '/images/covers/python-22-cover.jpg', label: 'Python' },
+  { id: 'git', img: '/images/covers/git-22-cover.jpg', label: 'Git & GitHub' },
+  { id: 'ai', img: '/images/covers/ai-22-cover.jpg', label: 'AI Prompts' },
+];
+
 export function Hero() {
   const location = useLocation();
   const isHindi = location.pathname.startsWith('/hi');
 
   return (
-    <section className="relative overflow-hidden pt-16 sm:pt-24 pb-16 px-4 sm:px-6">
-      {/* Apple-style ambient radial light behind the headline */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[450px] bg-gradient-to-b from-white/[0.08] via-transparent to-transparent blur-3xl pointer-events-none -z-10" />
+    <section className="relative overflow-hidden pt-12 sm:pt-20 pb-14 px-4 sm:px-6">
+      {/* Apple-style ambient radial light */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[420px] bg-gradient-to-b from-white/[0.08] via-transparent to-transparent blur-3xl pointer-events-none -z-10" />
 
       <div className="max-w-6xl mx-auto text-center">
-        {/* Universal Pill Badge */}
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.05] border border-white/[0.12] text-xs font-semibold text-white/90 mb-8 backdrop-blur-md">
+        {/* Clean Brand Pill */}
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full apple-glass text-xs font-medium text-zinc-200 mb-6">
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
           <span>
             {isHindi
-              ? 'सार्वभौमिक इंजीनियरिंग अकादमी · 100% निःशुल्क · हार्डवेयर से क्लाउड तक'
-              : 'Universal Engineering Academy · 100% Free · Hardware to Cloud'}
+              ? 'सीखें · प्रिंट करें · इंटरव्यू क्रैक करें · English · हिंदी · ગુજરાતી'
+              : 'Learn · Print · Crack It · English · हिंदी · ગુજરાતી'}
           </span>
         </div>
 
-        {/* Clean, Bold, Universal Headline */}
-        <h1 className="text-5xl sm:text-7xl lg:text-8xl font-black tracking-[-0.04em] text-white leading-[1.03] mb-6">
+        {/* Bold Apple Headline */}
+        <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-[-0.04em] text-white leading-[1.04] mb-5">
           {isHindi ? (
             <>
-              आधुनिक तकनीक सीखें।<br />
+              असली स्किल्स। आपकी भाषा में।<br />
               <span className="bg-gradient-to-b from-[#EDEDED] via-[#A1A1A6] to-[#6E6E73] bg-clip-text text-transparent">
-                सिलिकॉन से क्लाउड तक।
+                सिर्फ ₹1 प्रति पेज से।
               </span>
             </>
           ) : (
             <>
-              Master Modern Tech.<br />
+              Real Tech &amp; Tally Skills.<br />
               <span className="bg-gradient-to-b from-[#EDEDED] via-[#A1A1A6] to-[#6E6E73] bg-clip-text text-transparent">
-                From Silicon to Cloud.
+                In Your Own Language.
               </span>
             </>
           )}
         </h1>
 
-        {/* Crisp Universal Subtitle */}
-        <p className="text-lg sm:text-xl md:text-2xl text-[#86868B] max-w-3xl mx-auto font-normal leading-relaxed mb-10 tracking-tight">
+        <p className="text-base sm:text-xl text-[#86868B] max-w-2xl mx-auto font-normal leading-relaxed mb-8 tracking-tight">
           {isHindi
-            ? 'कंप्यूटर फंडामेंटल्स, हार्डवेयर, एंटरप्राइज नेटवर्किंग, लिनक्स, साइबर सुरक्षा, क्लाउड, डेवऑप्स और AI पर विस्तृत, व्यावहारिक रोडमैप। वैश्विक स्तर पर महत्वाकांक्षी इंजीनियरों के लिए निर्मित।'
-            : 'Comprehensive, zero-fluff roadmaps across Computer Fundamentals, Hardware, Enterprise Networking, Linux, Cybersecurity, Cloud, DevOps & AI. Built for real-world engineers worldwide.'}
+            ? '22-पेज प्रिंटेबल डेस्क नोट्स (₹22), 45+ फ्री लाइव टूल्स (CBIC GST व Tally सहित) और सिस्टम डिज़ाइन सिम्युलेटर — बिना भारी कोर्सेस के।'
+            : '22-Page Printable Desk Editions (₹22), 45+ Free Practical Tools (including CBIC GST & Tally), and Live System Simulators — built for fast revision & job interviews.'}
         </p>
 
-        {/* 3 Core Pillars: Notes (Monetization), Tools (Utility), Videos (Education) */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3.5 mb-14 max-w-2xl mx-auto">
+        {/* Single-Line Crisp CTA Row */}
+        <div className="flex flex-wrap items-center justify-center gap-3 mb-10 max-w-4xl mx-auto">
           <Link
-            to={isHindi ? "/hi/notes" : "/notes"}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-emerald-400 hover:bg-emerald-300 text-black font-extrabold text-sm sm:text-base transition-all shadow-xl shadow-emerald-500/20 active:scale-[0.98]"
+            to={isHindi ? '/hi/notes' : '/notes'}
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-emerald-400 hover:bg-emerald-300 text-black font-bold text-sm transition-all shadow-lg shadow-emerald-500/20 active:scale-[0.98] whitespace-nowrap"
           >
-            <span>{isHindi ? '📚 नोट्स देखें (₹22 से शुरू)' : '📚 Browse Notes (From ₹22)'}</span>
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-            </svg>
+            <span>{isHindi ? '22-पेज नोट्स देखें (₹22)' : 'Browse 22-Page Notes (₹22)'}</span>
+            <span>→</span>
           </Link>
           <Link
-            to={isHindi ? "/hi/tools" : "/tools"}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-white border border-white/[0.15] font-semibold text-sm sm:text-base transition-all active:scale-[0.98]"
+            to={isHindi ? '/hi/tools' : '/tools'}
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full apple-glass hover:bg-white/[0.1] text-white font-semibold text-sm transition-all active:scale-[0.98] whitespace-nowrap"
           >
-            <span>{isHindi ? '🛠️ मुफ़्त टूल्स' : '🛠️ Free Engineering Tools'}</span>
+            <span>{isHindi ? 'फ्री टूल्स (GST व IT)' : '45+ Free Practical Tools'}</span>
           </Link>
           <Link
-            to={isHindi ? "/hi/tutorials" : "/tutorials"}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-cyan-300 border border-cyan-500/30 font-semibold text-sm sm:text-base transition-all active:scale-[0.98]"
+            to={isHindi ? '/hi/system-design' : '/system-design'}
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full apple-glass hover:bg-white/[0.1] text-zinc-300 hover:text-white font-semibold text-sm transition-all active:scale-[0.98] whitespace-nowrap"
           >
-            <span>{isHindi ? '🎬 वीडियो श्रृंखला' : '🎬 Video Series'}</span>
+            <span>{isHindi ? 'लाइव सिम्युलेटर्स' : '7 Live Simulators'}</span>
           </Link>
         </div>
 
-        {/* Minimalist Specs Strip */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6 max-w-4xl mx-auto pt-8 border-t border-white/[0.08]">
+        {/* Cover Artwork Showcase Strip (All 8 22-Page Editions) */}
+        <div className="max-w-5xl mx-auto mb-10">
+          <div className="flex items-center justify-start sm:justify-center gap-3 overflow-x-auto pb-2 px-2 scrollbar-none apple-strip-mask">
+            {COVER_SHOWCASE.map((item) => (
+              <Link
+                key={item.id}
+                to={isHindi ? `/hi/notes` : `/notes?book=${item.id}`}
+                className="group shrink-0 w-24 sm:w-28 text-center transition-transform duration-300 hover:-translate-y-1.5"
+              >
+                <div className="rounded-xl overflow-hidden border border-white/15 group-hover:border-white/40 shadow-xl bg-black/50">
+                  <img
+                    src={item.img}
+                    alt={`${item.label} 22-Page Cover`}
+                    className="w-full h-32 sm:h-36 object-cover"
+                    loading="eager"
+                  />
+                </div>
+                <span className="block text-[11px] font-medium text-zinc-400 group-hover:text-white mt-1.5 truncate">
+                  {item.label}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        {/* Clean 4-Metric Strip */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6 max-w-4xl mx-auto pt-7 border-t border-white/[0.08]">
           <div className="p-2 text-center">
-            <div className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">120+</div>
-            <div className="text-xs sm:text-sm text-[#86868B] font-medium mt-1">Video Lessons</div>
+            <div className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">8</div>
+            <div className="text-xs text-[#86868B] font-medium mt-1">22-Page Desk Editions</div>
           </div>
           <div className="p-2 text-center border-l border-white/[0.08]">
-            <div className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">8</div>
-            <div className="text-xs sm:text-sm text-[#86868B] font-medium mt-1">Guided Tracks</div>
+            <div className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">45+</div>
+            <div className="text-xs text-[#86868B] font-medium mt-1">Free GST, Tally &amp; IT Tools</div>
           </div>
           <div className="p-2 text-center border-l-0 md:border-l border-white/[0.08]">
-            <div className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">6+</div>
-            <div className="text-xs sm:text-sm text-[#86868B] font-medium mt-1">Live Simulators</div>
+            <div className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">7</div>
+            <div className="text-xs text-[#86868B] font-medium mt-1">Live System Simulators</div>
           </div>
           <div className="p-2 text-center border-l border-white/[0.08]">
-            <div className="text-2xl sm:text-4xl font-extrabold text-emerald-400 tracking-tight">₹22+</div>
-            <div className="text-xs sm:text-sm text-[#86868B] font-medium mt-1">22-Page &amp; Master Notes</div>
+            <div className="text-2xl sm:text-3xl font-extrabold text-emerald-400 tracking-tight">₹22</div>
+            <div className="text-xs text-[#86868B] font-medium mt-1">₹1 / Page · EN · HI · GU</div>
           </div>
         </div>
       </div>

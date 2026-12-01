@@ -15,11 +15,11 @@ export function Footer() {
               {isHindi ? 'लर्निंग ट्रैक्स' : 'Learning Tracks'}
             </h4>
             <ul className="space-y-2.5">
-              <li><Link to={isHindi ? "/hi/notes" : "/notes"} className="hover:text-white transition-colors">Enterprise Networking</Link></li>
-              <li><Link to={isHindi ? "/hi/notes" : "/notes"} className="hover:text-white transition-colors">Cisco CCNA 200-301</Link></li>
-              <li><Link to={isHindi ? "/hi/notes" : "/notes"} className="hover:text-white transition-colors">Linux Administration</Link></li>
-              <li><Link to={isHindi ? "/hi/notes" : "/notes"} className="hover:text-white transition-colors">Cybersecurity &amp; SOC</Link></li>
-              <li><Link to={isHindi ? "/hi/notes" : "/notes"} className="hover:text-white transition-colors">Cloud &amp; DevOps</Link></li>
+              <li><Link to={isHindi ? "/hi/notes" : "/notes?book=tally"} className="hover:text-white transition-colors">Tally Prime &amp; GST</Link></li>
+              <li><Link to={isHindi ? "/hi/notes" : "/notes?book=office-365"} className="hover:text-white transition-colors">Microsoft Office 365</Link></li>
+              <li><Link to={isHindi ? "/hi/notes" : "/notes?book=ccna"} className="hover:text-white transition-colors">Cisco CCNA 200-301</Link></li>
+              <li><Link to={isHindi ? "/hi/notes" : "/notes?book=linux"} className="hover:text-white transition-colors">Linux Administration</Link></li>
+              <li><Link to={isHindi ? "/hi/notes" : "/notes?book=python"} className="hover:text-white transition-colors">Python, Git &amp; AI</Link></li>
             </ul>
           </div>
 
@@ -29,11 +29,11 @@ export function Footer() {
               {isHindi ? 'मुफ़्त टूल्स' : 'Free Tools'}
             </h4>
             <ul className="space-y-2.5">
+              <li><Link to="/tools/cbic-gst-rates" className="hover:text-white transition-colors">CBIC GST Rate Finder</Link></li>
+              <li><Link to="/tools/tally-vouchers" className="hover:text-white transition-colors">Tally Vouchers &amp; Groups</Link></li>
               <li><Link to="/tools/subnet-calculator" className="hover:text-white transition-colors">Subnet Calculator</Link></li>
               <li><Link to="/tools/dns-lookup" className="hover:text-white transition-colors">Live DNS Lookup</Link></li>
-              <li><Link to="/tools/port-analyzer" className="hover:text-white transition-colors">Port Analyzer</Link></li>
-              <li><Link to="/tools/password-strength" className="hover:text-white transition-colors">Password Auditor</Link></li>
-              <li><Link to="/tools/chmod-calculator" className="hover:text-white transition-colors">chmod Calculator</Link></li>
+              <li><Link to="/tools/linux-terminal" className="hover:text-white transition-colors">Linux CLI Sandbox</Link></li>
               <li><Link to="/tools/office-toolkit" className="hover:text-white transition-colors">Excel Formula Finder</Link></li>
               <li><Link to={isHindi ? "/hi/tools" : "/tools"} className="font-semibold text-white/90 hover:text-white transition-colors">{isHindi ? 'सभी टूल्स →' : 'All tools →'}</Link></li>
             </ul>
@@ -115,15 +115,15 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-8 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-4">
+        {/* Bottom Bar (extra right padding so floating WhatsApp button never overlaps copyright) */}
+        <div className="pt-8 sm:pr-16 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <span className="font-bold text-white tracking-tight">RTechLab</span>
             <span className="text-[#6E6E73]">·</span>
-            <span>Universal Open-Access Technical Education</span>
+            <span>Learn · Print · Crack It</span>
           </div>
           <div className="text-[#6E6E73] text-[11px] font-mono">
-            © {new Date().getFullYear()} RTechLab. All rights reserved.
+            © 2027 RTechLab. All rights reserved.
           </div>
         </div>
       </div>

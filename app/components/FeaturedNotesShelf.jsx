@@ -1,175 +1,189 @@
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router';
 
-const FEATURED_BOOKS = [
-  {
-    id: 'server2025',
-    title: 'Microsoft Windows Server 2025 & Active Directory Administration',
-    subtitle: 'AD DS, GPO, DNS, DHCP, Hotpatching, 32KB AD DB & Hybrid Cloud Admin',
-    pages: '60 Pages',
-    tag: 'Cloud & Infrastructure',
-    badge: '🔥 2027 Flagship',
-    previewUrl: '/downloads/Windows-Server-2025-Hindi-Edition-1-5Page-Preview.pdf',
-    price: 49,
-    accent: 'sky',
-    highlights: ['Active Directory & 5 FSMO Roles', 'Zero-Reboot Hotpatching & SMB over QUIC', 'Top 50 MNC SysAdmin Placement Vault'],
-  },
+const DESK_EDITIONS = [
   {
     id: 'tally',
-    title: 'Tally Prime with GST & Corporate Accounting',
-    subtitle: 'Golden Rules, 28 Groups, 24 Vouchers, Modern GST (0%/5%/18%) & TDS',
-    pages: '⚡ 8p Sheet & 51p Book',
-    tag: 'Commerce & Accounting',
-    badge: '📊 2 Editions: ₹22 & ₹49',
-    previewUrl: '/downloads/Tally-Prime-Hindi-Edition-1-5Page-Preview.pdf',
-    price: 22,
-    secondPrice: 49,
-    accent: 'amber',
-    highlights: ['28 Groups & 24 Vouchers (8p Desk Reference)', 'Modern GST 0%, 5%, 18% Slabs & TDS', '50+ Real Commercial Invoices (51p Guide)'],
-  },
-  {
-    id: 'ccna',
-    title: 'Cisco CCNA 200-301 Master Suite',
-    subtitle: 'Enterprise Switching, OSPF, IPv6 & Cisco TAC Standard',
-    pages: '72 Pages',
-    tag: 'Networking Track',
-    badge: '🌐 Cisco TAC Standard',
-    previewUrl: '/downloads/CCNA-200-301-Hindi-Edition-1-5Page-Preview.pdf',
-    price: 49,
-    accent: 'cyan',
-    highlights: ['IPv4 VLSM Subnetting', 'OSPFv2 Routing & Metrics', 'Top 120 Interview Vault'],
+    category: 'accounting',
+    title: 'Tally Prime 2027',
+    subtitle: '28 Groups, 24 Vouchers, Rule 46 GST, BRS & TDS 26Q',
+    cover: '/images/covers/tally-22-cover.jpg',
+    sampleUrl: '/downloads/Tally-Prime-5Page-Free-Preview-Minimalist-English.pdf',
   },
   {
     id: 'office-365',
-    title: 'Microsoft Office 365 Enterprise Suite',
-    subtitle: 'Advanced Excel, Word, PowerPoint, Access & MIS Workflows',
-    pages: '113 Pages',
-    tag: 'Corporate MIS Track',
-    badge: '⚡ Placement Ready',
-    previewUrl: '/downloads/Office-365-Hindi-Edition-1-5Page-Preview.pdf',
-    price: 49,
-    accent: 'blue',
-    highlights: ['Advanced Excel XLOOKUP', 'Power Query & Dynamic Arrays', 'Top 100 Shortcuts Vault'],
+    category: 'accounting',
+    title: 'Microsoft Office 365',
+    subtitle: '150+ Shortcuts, XLOOKUP, Dynamic Arrays & Power Query',
+    cover: '/images/covers/office-22-cover.jpg',
+    sampleUrl: '/downloads/Office-365-5Page-Free-Preview-Minimalist-English.pdf',
+  },
+  {
+    id: 'ccna',
+    category: 'networking',
+    title: 'Cisco CCNA 200-301',
+    subtitle: 'OSI Model, VLSM Subnetting, OSPF, ACLs & NAT',
+    cover: '/images/covers/ccna-22-cover.jpg',
+    sampleUrl: '/downloads/Cisco-CCNA-200-301-5Page-Free-Preview-Minimalist-English.pdf',
+  },
+  {
+    id: 'linux',
+    category: 'networking',
+    title: 'Linux & Shell Mastery',
+    subtitle: 'FHS, chmod/chown, grep/awk/sed, systemd & Docker',
+    cover: '/images/covers/linux-22-cover.jpg',
+    sampleUrl: '/downloads/Linux-Shell-Mastery-5Page-Free-Preview-Minimalist-English.pdf',
+  },
+  {
+    id: 'hacking',
+    category: 'networking',
+    title: 'Ethical Hacking & Security',
+    subtitle: 'Nmap, Enumeration, OWASP Top 10 & IT Act 2000',
+    cover: '/images/covers/eh-22-cover.jpg',
+    sampleUrl: '/downloads/Ethical-Hacking-Security-5Page-Free-Preview-Minimalist-English.pdf',
+  },
+  {
+    id: 'python',
+    category: 'coding',
+    title: 'Python & Automation',
+    subtitle: 'Data Structures, OOP, File I/O, Pandas & FastAPI',
+    cover: '/images/covers/python-22-cover.jpg',
+    sampleUrl: '/downloads/Python-Programming-Automation-5Page-Free-Preview-Minimalist-English.pdf',
+  },
+  {
+    id: 'git',
+    category: 'coding',
+    title: 'Git & GitHub Mastery',
+    subtitle: '3-Tree Model, Branching, Rebase, Reflog & CI/CD',
+    cover: '/images/covers/git-22-cover.jpg',
+    sampleUrl: '/downloads/Git-GitHub-Mastery-5Page-Free-Preview-Minimalist-English.pdf',
   },
   {
     id: 'ai',
-    title: 'Artificial Intelligence Mastery',
-    subtitle: 'Neural Nets, Transformers, RAG Vector Search & AI Agents',
-    pages: '44 Pages',
-    tag: 'AI Engineering',
-    badge: '🔥 Highest CTC Track',
-    previewUrl: '/downloads/AI-Essentials-Hindi-Edition-1-5Page-Preview.pdf',
-    price: 49,
-    accent: 'purple',
-    highlights: ['Transformer & Attention Math', 'Enterprise Prompt Engineering', 'Autonomous Multi-Agent Swarms'],
-  },
-  {
-    id: 'fundamentals',
-    title: 'Computer Fundamentals & Architecture',
-    subtitle: 'Silicon IPO Cycle, Memory Hierarchy & OS Kernels',
-    pages: '45 Pages',
-    tag: 'Core Foundation',
-    badge: '💻 Core Foundation',
-    previewUrl: '/downloads/Computer-Fundamentals-Hindi-Edition-1-5Page-Preview.pdf',
-    price: 49,
-    accent: 'emerald',
-    highlights: ['CPU Machine Cycle & Cache', 'OS Kernel Architecture', 'Top 50 MNC Placement Vault'],
+    category: 'coding',
+    title: 'AI Prompt Engineering',
+    subtitle: 'RTF, CO-STAR, RAG, Vector DBs & AI Agents',
+    cover: '/images/covers/ai-22-cover.jpg',
+    sampleUrl: '/downloads/AI-Prompt-Engineering-5Page-Free-Preview-Minimalist-English.pdf',
   },
 ];
 
+const TRACK_TABS = [
+  { id: 'all', label: 'All (8)' },
+  { id: 'accounting', label: 'Accounting & Office' },
+  { id: 'networking', label: 'Networking & Cyber' },
+  { id: 'coding', label: 'Coding & AI' },
+];
+
 export function FeaturedNotesShelf() {
+  const [track, setTrack] = useState('all');
+
+  const visibleBooks = useMemo(() => {
+    if (track === 'all') return DESK_EDITIONS;
+    return DESK_EDITIONS.filter((b) => b.category === track);
+  }, [track]);
+
   return (
     <section className="py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/[0.06]">
-      {/* Section Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 sm:mb-10 gap-4">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono font-semibold mb-3">
-            <span>📚 2027 Digital Handbooks</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-white tracking-tight">
-            Official Technical Study Handbooks
+          <span className="text-[11px] font-mono uppercase tracking-widest text-zinc-400 font-semibold">
+            22-Page Printable Desk Editions · ₹1 / Page
+          </span>
+          <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight mt-1">
+            Pick Your Career Track Notes
           </h2>
-          <p className="text-sm sm:text-base text-[#86868B] max-w-2xl mt-1.5">
-            Zero-fluff, industry-verified study materials written in simple Hinglish &amp; English. 1-click offline downloads for mobile &amp; laptop.
+          <p className="text-sm text-[#86868B] max-w-xl mt-1">
+            Minimalist Print &amp; Handwritten Ink styles in English, हिंदी &amp; ગુજરાતી — with a free 5-page preview.
           </p>
         </div>
-        <Link
-          to="/notes"
-          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-emerald-400 hover:text-emerald-300 self-start sm:self-auto transition-colors"
-        >
-          <span>View All Bundles &amp; Editions</span>
-          <span>&rarr;</span>
-        </Link>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="inline-flex items-center gap-1 p-1 rounded-xl apple-glass">
+            {TRACK_TABS.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => setTrack(t.id)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                  track === t.id ? 'bg-white text-black' : 'text-zinc-400 hover:text-white'
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+          <Link
+            to="/notes"
+            className="text-xs sm:text-sm font-semibold text-emerald-400 hover:text-emerald-300 whitespace-nowrap ml-2"
+          >
+            Open Live Studio →
+          </Link>
+        </div>
       </div>
 
-      {/* 6 Clean Cards Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {FEATURED_BOOKS.map((book) => (
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {visibleBooks.map((book) => (
           <div
             key={book.id}
-            className="rounded-2xl bg-[#0f1117] border border-white/[0.08] hover:border-white/20 p-5 flex flex-col justify-between transition-all duration-200 group hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/50"
+            className="apple-glass-card rounded-2xl p-4 flex flex-col justify-between hover:border-white/25 hover:-translate-y-0.5 transition-all duration-300 animate-apple-swap"
           >
             <div>
-              {/* Badge & Pages */}
-              <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/[0.06] text-white/80 font-semibold border border-white/[0.06] truncate">
-                  {book.badge}
-                </span>
-                <span className="text-[11px] font-mono text-[#86868B] font-medium shrink-0">
-                  {book.pages}
-                </span>
+              <div className="flex items-start gap-3.5 mb-3">
+                <img
+                  src={book.cover}
+                  alt={book.title}
+                  className="w-16 h-22 rounded-xl object-cover border border-white/15 shrink-0 shadow-lg"
+                />
+                <div className="min-w-0">
+                  <span className="text-[10px] font-mono text-zinc-400 uppercase tracking-wider">
+                    22 Pages · Dual Style
+                  </span>
+                  <h3 className="text-base font-bold text-white tracking-tight leading-snug mt-0.5">
+                    {book.title}
+                  </h3>
+                  <div className="flex items-baseline gap-1.5 mt-1.5">
+                    <span className="text-xl font-black text-white">₹22</span>
+                    <span className="text-[10px] font-mono text-zinc-500 line-through">₹99</span>
+                  </div>
+                </div>
               </div>
-
-              {/* Title & Subtitle */}
-              <h3 className="text-base font-bold text-white group-hover:text-emerald-300 transition-colors tracking-tight line-clamp-1 mb-1">
-                {book.title}
-              </h3>
-              <p className="text-xs text-[#86868B] line-clamp-2 leading-relaxed mb-4">
+              <p className="text-xs text-zinc-400 leading-relaxed mb-4 line-clamp-2">
                 {book.subtitle}
               </p>
-
-              {/* High-yield highlights list */}
-              <div className="space-y-1.5 mb-5 pt-3 border-t border-white/[0.06]">
-                {book.highlights.map((h, i) => (
-                  <div key={i} className="flex items-center gap-2 text-[11px] text-[#A1A1A6]">
-                    <span className="w-1 h-1 rounded-full bg-emerald-400 shrink-0" />
-                    <span className="truncate">{h}</span>
-                  </div>
-                ))}
-              </div>
             </div>
 
-            {/* Price & Action Buttons */}
-            <div className="pt-3 border-t border-white/[0.06] space-y-2">
-              <div className="flex items-baseline justify-between mb-1">
-                <div className="flex items-baseline gap-1.5">
-                  <span className="text-lg font-black text-white">₹{book.price}</span>
-                  <span className="text-[10px] text-[#86868B] line-through">₹199</span>
-                </div>
-                <span className="text-[10px] font-mono text-emerald-400 font-semibold bg-emerald-500/10 px-2 py-0.5 rounded">
-                  Hindi / Eng / ગુજ
-                </span>
-              </div>
-
-              <div className="grid grid-cols-2 gap-2">
-                <a
-                  href={book.previewUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="py-2 px-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-white text-xs font-semibold text-center transition-all active:scale-95 truncate"
-                >
-                  📖 Sample
-                </a>
-                <Link
-                  to={`/notes?book=${book.id}`}
-                  className="py-2 px-2.5 rounded-xl bg-white hover:bg-zinc-200 text-black text-xs font-bold text-center transition-all shadow-md active:scale-95 truncate"
-                >
-                  ⚡ Get ₹{book.price}
-                </Link>
-              </div>
+            <div className="grid grid-cols-2 gap-2 pt-3 border-t border-white/[0.06]">
+              <a
+                href={book.sampleUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="py-2 px-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.12] border border-white/10 text-zinc-200 text-xs font-semibold text-center transition-all"
+              >
+                Free 5P PDF
+              </a>
+              <Link
+                to={`/notes?book=${book.id}`}
+                className="py-2 px-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-black text-xs font-bold text-center transition-all"
+              >
+                Preview &amp; Buy
+              </Link>
             </div>
           </div>
         ))}
+      </div>
+
+      {/* Clean link to Master Handbooks (@ ₹49) & Career Suites (@ ₹149) */}
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 rounded-2xl apple-glass-card text-xs sm:text-sm">
+        <span className="text-zinc-300">
+          Need full theory textbooks, lab files &amp; interview vaults? Explore <strong className="text-white">Master Handbooks (₹49) &amp; Career Suites (₹149)</strong>.
+        </span>
+        <Link
+          to="/notes#store-49"
+          className="font-semibold text-emerald-400 hover:text-emerald-300 whitespace-nowrap"
+        >
+          View Master Handbooks →
+        </Link>
       </div>
     </section>
   );
