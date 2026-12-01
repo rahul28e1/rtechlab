@@ -6,7 +6,7 @@ export function Footer() {
   const isHindi = location.pathname.startsWith('/hi');
 
   return (
-    <footer className="border-t border-white/[0.08] bg-black text-[#86868B] text-xs pt-16 pb-12 px-4 sm:px-6 lg:px-8 mt-auto print:hidden">
+    <footer className="border-t border-white/[0.08] bg-black text-[#86868B] text-xs pt-16 pb-24 md:pb-12 px-4 sm:px-6 lg:px-8 mt-auto print:hidden">
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
           {/* Col 1: Roadmaps */}

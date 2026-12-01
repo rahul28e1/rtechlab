@@ -1300,7 +1300,7 @@ export default function NotesPage() {
         
         {/* ── Breadcrumb & Utility Bar ───────────────────────────────────── */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 sm:mb-8 pb-4 border-b border-white/[0.08]">
-          <div className="flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-mono text-[#86868B] overflow-x-auto whitespace-nowrap">
+          <div className="flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-mono text-[#86868B] overflow-x-auto scrollbar-none whitespace-nowrap">
             <Link to="/" className="hover:text-white transition-colors">Home</Link>
             <span>/</span>
             <span className="text-white">Master Digital Notes Store</span>

@@ -99,7 +99,7 @@ export function FeaturedNotesShelf() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex items-center gap-1 p-1 rounded-xl apple-glass">
+          <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl apple-glass">
             {TRACK_TABS.map((t) => (
               <button
                 key={t.id}

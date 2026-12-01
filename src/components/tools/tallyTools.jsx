@@ -4,6 +4,56 @@ import cbicRates from '../../data/cbicGstRates.json';
 
 const GST_SLABS = ['All', '0%', '5%', '12%', '18%', '28%'];
 
+const GST_PRODUCT_ALIASES = {
+  laptop: ['8471'],
+  computer: ['8471'],
+  pc: ['8471'],
+  desktop: ['8471'],
+  mobile: ['8517'],
+  smartphone: ['8517'],
+  phone: ['8517'],
+  iphone: ['8517'],
+  ac: ['8415'],
+  'air conditioner': ['8415'],
+  fridge: ['8418'],
+  refrigerator: ['8418'],
+  tv: ['8528'],
+  television: ['8528'],
+  monitor: ['8528'],
+  cement: ['2523'],
+  medicine: ['3004'],
+  tablet: ['3004', '8471'],
+  car: ['8703'],
+  suv: ['8703'],
+  bike: ['8711'],
+  motorcycle: ['8711'],
+  scooter: ['8711'],
+  gold: ['7113', '7108'],
+  jewellery: ['7113'],
+  notebook: ['4820'],
+  books: ['4901'],
+  book: ['4901', '4820'],
+  hotel: ['9963'],
+  restaurant: ['9963'],
+  food: ['9963'],
+  rent: ['9972', '9973'],
+  lease: ['9973'],
+  software: ['9983', '8523'],
+  it: ['9983'],
+  saas: ['9983'],
+  transport: ['9965'],
+  freight: ['9965'],
+  accounting: ['9982'],
+  audit: ['9982'],
+  ca: ['9982'],
+  education: ['9992'],
+  coaching: ['9992'],
+  hospital: ['9993'],
+  medical: ['9993', '3004'],
+};
+
+const QUICK_SEARCH_CHIPS = ['Laptop', 'Mobile', 'AC', 'Cement', 'Restaurant', 'Software', 'Gold', 'Car'];
+
 export const CbicGstFinder = () => {
   const [query, setQuery] = useState('');
   const [typeFilter, setTypeFilter] = useState('all'); // 'all' | 'G' | 'S'
@@ -13,6 +63,14 @@ export const CbicGstFinder = () => {
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
+    const aliasCodes = [];
+    if (q) {
+      for (const [kw, codes] of Object.entries(GST_PRODUCT_ALIASES)) {
+        if (q === kw || kw.startsWith(q) && q.length >= 3 || q.includes(kw)) {
+          aliasCodes.push(...codes);
+        }
+      }
+    }
     return cbicRates.filter((item) => {
       if (typeFilter !== 'all' && item.t !== typeFilter) return false;
       if (slabFilter !== 'All') {
@@ -21,10 +79,12 @@ export const CbicGstFinder = () => {
         if (slabFilter !== '0%' && !ig.startsWith(slabFilter.toLowerCase())) return false;
       }
       if (!q) return true;
+      const hsnLower = (item.hsn || '').toLowerCase();
       return (
         (item.desc || '').toLowerCase().includes(q) ||
-        (item.hsn || '').toLowerCase().includes(q) ||
-        (item.sch || '').toLowerCase().includes(q)
+        hsnLower.includes(q) ||
+        (item.sch || '').toLowerCase().includes(q) ||
+        aliasCodes.some((c) => hsnLower.includes(c))
       );
     });
   }, [query, typeFilter, slabFilter]);
@@ -35,7 +95,7 @@ export const CbicGstFinder = () => {
     <div className="space-y-4">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
         <div className="md:col-span-2">
-          <Field label="Search Product, Service, or HSN / SAC Code (e.g., Laptop, Cement, 8471, Restaurant)">
+          <Field label="Search Product, Service, or HSN / SAC Code (e.g., Laptop, Mobile, Cement, 8471)">
             <input
               type="text"
               value={query}
@@ -43,10 +103,26 @@ export const CbicGstFinder = () => {
                 setQuery(e.target.value);
                 setLimit(40);
               }}
-              placeholder="Type product name or HSN/SAC code..."
+              placeholder="Type product name (Laptop, AC, Cement...) or HSN/SAC code..."
               className="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-400"
             />
           </Field>
+          <div className="flex flex-wrap items-center gap-1.5 mt-2">
+            <span className="text-[11px] font-mono text-zinc-500">Quick search:</span>
+            {QUICK_SEARCH_CHIPS.map((chip) => (
+              <button
+                key={chip}
+                type="button"
+                onClick={() => {
+                  setQuery(chip);
+                  setLimit(40);
+                }}
+                className="px-2.5 py-0.5 rounded-full bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 text-[11px] font-mono text-zinc-300 hover:text-white cursor-pointer transition-colors"
+              >
+                {chip}
+              </button>
+            ))}
+          </div>
         </div>
         <div>
           <Field label="Category (Goods / Services)">
